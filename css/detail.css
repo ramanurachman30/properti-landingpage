@@ -1,0 +1,44 @@
+:root {
+  --range-thumb-size: 16px;
+}
+
+#stage-main-image {
+  transform: scale(1) translateX(0px);
+}
+
+/* Room Hotspot Pin Positions */
+[data-hotspot="0"] {
+  top: 62%;
+  left: 48%;
+}
+
+[data-hotspot="1"] {
+  top: 38%;
+  left: 78%;
+}
+
+[data-hotspot="2"] {
+  top: 48%;
+  left: 54%;
+}
+
+/* 2D Blueprint Hotspot Pin Positions */
+[data-bp-btn="0"] {
+  top: 42%;
+  left: 41%;
+}
+
+[data-bp-btn="1"] {
+  top: 16%;
+  left: 18%;
+}
+
+[data-bp-btn="2"] {
+  top: 28%;
+  left: 82%;
+}
+
+[data-bp-btn="3"] {
+  top: 38%;
+  left: 11%;
+}

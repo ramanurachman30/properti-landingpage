@@ -1,0 +1,410 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kebayoran Residence — Warm Oak Kitchen | Atelier Ruang</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="js/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/detail.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary selection:text-light-on-primary">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Minimalist Navbar (Shell Parity) -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-[1360px] mx-auto px-6 md:px-12 h-20 flex items-center justify-between gap-6">
+        <a href="index.html" class="font-headline text-headline-sm tracking-wide text-light-on-surface uppercase whitespace-nowrap">
+          <span data-design-text-token="headline-sm">Atelier Ruang</span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-10">
+          <a href="index.html#catalog" class="font-label text-label-lg text-light-on-surface transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Interior</span>
+          </a>
+          <a href="index.html?tab=properties#catalog" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Properties</span>
+          </a>
+          <a href="index.html#estimator" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Calculator</span>
+          </a>
+          <a href="index.html#transformation" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Process</span>
+          </a>
+        </nav>
+
+        <!-- COMPONENT: button-secondary -->
+        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" data-open-consult-modal class="inline-flex items-center justify-center rounded-full border border-light-on-surface bg-transparent text-light-on-surface px-6 py-2.5 transition-colors duration-state-change ease-state-change hover:bg-light-on-surface hover:text-light-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-on-surface whitespace-nowrap">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Book Site Visit</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <div class="max-w-[1360px] mx-auto px-6 md:px-12 pt-8 pb-20">
+
+        <!-- Contextual Breadcrumb -->
+        <div class="flex items-center justify-between gap-4 pb-6">
+          <a id="back-to-catalog" href="index.html#catalog" class="inline-flex items-center gap-2 font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-md">Back to Curated Catalog</span>
+          </a>
+          <span id="project-location" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant">
+            Kebayoran Baru · South Jakarta
+          </span>
+        </div>
+
+        <!-- Top Media Stage (70% viewport height) -->
+        <section aria-label="Interactive 3D architectural stage" class="relative w-full min-h-[480px] lg:h-[716px] rounded-lg border border-light-outline-variant bg-light-surface-container overflow-hidden mb-14" data-stitch-vh="lg:h-[716px]===lg:h-[70vh]">
+
+          <!-- Stage Image Viewport -->
+          <div id="stage-viewport" class="relative w-full h-full min-h-[480px] overflow-hidden">
+            <img id="stage-main-image" src="images/detail-kitchen-main.jpg" alt="3D architectural render of Kebayoran Residence Warm Oak Kitchen with honed travertine island" class="w-full h-full object-cover transition-transform duration-surface-enter ease-surface-enter">
+
+            <!-- Interactive 3D WebGL Model Canvas (Visible in 3D Object / AR mode) -->
+            <div id="stage-3d-viewer" class="hidden absolute inset-0 z-10 w-full h-full"></div>
+
+            <!-- Subtle 3D Orbit Controls (Top Right, solid alabaster) -->
+            <div id="orbit-controls" class="absolute top-5 right-5 z-20 flex items-center gap-1 rounded-full bg-light-surface border border-light-outline-variant p-1">
+              <button type="button" data-stage-pan="-18" aria-label="Orbit left" class="w-8 h-8 rounded-full flex items-center justify-center text-light-on-surface hover:bg-light-surface-container transition-colors">
+                <span class="material-symbols-outlined text-[18px]">rotate_left</span>
+              </button>
+              <button type="button" data-stage-pan="18" aria-label="Orbit right" class="w-8 h-8 rounded-full flex items-center justify-center text-light-on-surface hover:bg-light-surface-container transition-colors">
+                <span class="material-symbols-outlined text-[18px]">rotate_right</span>
+              </button>
+              <div class="w-px h-4 bg-light-outline-variant"></div>
+              <button type="button" data-stage-zoom="0.12" aria-label="Zoom in" class="w-8 h-8 rounded-full flex items-center justify-center text-light-on-surface hover:bg-light-surface-container transition-colors">
+                <span class="material-symbols-outlined text-[18px]">add</span>
+              </button>
+              <button type="button" data-stage-zoom="-0.12" aria-label="Zoom out" class="w-8 h-8 rounded-full flex items-center justify-center text-light-on-surface hover:bg-light-surface-container transition-colors">
+                <span class="material-symbols-outlined text-[18px]">remove</span>
+              </button>
+              <button type="button" data-stage-reset aria-label="Reset 3D view" class="px-3 h-8 rounded-full font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container transition-colors">
+                Reset
+              </button>
+            </div>
+
+            <!-- Interactive Room Hotspot Pins -->
+            <div id="room-hotspots" class="absolute inset-0 z-10 pointer-events-none">
+              <!-- Hotspot 1: Travertine Island -->
+              <button type="button" data-hotspot="0" aria-label="Inspect Honed Roman Travertine Island" class="pointer-events-auto absolute -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-light-surface border border-light-on-surface flex items-center justify-center transition-transform hover:scale-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+                <span class="w-2.5 h-2.5 rounded-full bg-light-primary"></span>
+              </button>
+
+              <!-- Hotspot 2: Fluted Oak Cabinetry -->
+              <button type="button" data-hotspot="1" aria-label="Inspect Fluted White Oak Cabinetry" class="pointer-events-auto absolute -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-light-surface border border-light-on-surface flex items-center justify-center transition-transform hover:scale-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+                <span class="w-2.5 h-2.5 rounded-full bg-light-primary"></span>
+              </button>
+
+              <!-- Hotspot 3: Brushed Bronze Tapware -->
+              <button type="button" data-hotspot="2" aria-label="Inspect Brushed Bronze Tapware" class="pointer-events-auto absolute -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-light-surface border border-light-on-surface flex items-center justify-center transition-transform hover:scale-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+                <span class="w-2.5 h-2.5 rounded-full bg-light-primary"></span>
+              </button>
+            </div>
+
+            <!-- Active Hotspot Callout (Top Left, solid alabaster, 1px border) -->
+            <div id="hotspot-callout" class="absolute top-5 left-5 z-20 max-w-xs rounded-sm bg-light-surface border border-light-outline-variant p-4 flex flex-col gap-1">
+              <span id="hotspot-tag" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-primary">Material Pin · Island</span>
+              <p id="hotspot-title" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Honed Roman Travertine</p>
+              <p id="hotspot-desc" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Unfilled 30mm monolithic slab with mitered waterfall edge.</p>
+            </div>
+
+            <!-- Photo Thumbnail Strip (Visible only in Photos mode) -->
+            <div id="photos-strip" class="hidden absolute bottom-24 left-1/2 -translate-x-1/2 z-20 items-center gap-2 rounded-sm bg-light-surface border border-light-outline-variant p-1.5">
+              <button type="button" data-photo-thumb class="w-16 h-11 overflow-hidden rounded-sm border border-light-on-surface">
+                <img id="thumb-img-0" src="images/detail-kitchen-main.jpg" alt="Kitchen overview" class="w-full h-full object-cover">
+              </button>
+              <button type="button" data-photo-thumb class="w-16 h-11 overflow-hidden rounded-sm border border-light-outline-variant hover:border-light-on-surface">
+                <img id="thumb-img-1" src="images/detail-kitchen-pantry.jpg" alt="Pantry and courtyard view" class="w-full h-full object-cover">
+              </button>
+              <button type="button" data-photo-thumb class="w-16 h-11 overflow-hidden rounded-sm border border-light-outline-variant hover:border-light-on-surface">
+                <img id="thumb-img-2" src="images/detail-kitchen-joinery.jpg" alt="Fluted oak joinery detail" class="w-full h-full object-cover">
+              </button>
+            </div>
+
+            <!-- AR / 3D Object Info Card (Top Left, visible only in 3D Object mode) -->
+            <div id="ar-info-card" class="hidden absolute top-5 left-5 z-20 max-w-xs rounded-sm bg-light-surface border border-light-outline-variant p-4 flex-col gap-1 pointer-events-none">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-primary">Interactive 3D Object · Drag 360°</span>
+              <p id="ar-model-name" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Teak &amp; Linen Lounge Bench</p>
+              <p id="ar-model-meta" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Solid Indonesian Teak · Bouclé Linen · 180 × 62 × 46 cm</p>
+              <span id="ar-angle-readout" data-design-text-token="mono-md" class="font-mono text-[11px] text-light-on-surface-variant pt-1 tabular-nums">AZ 39° · EL +26° · Scroll to zoom</span>
+            </div>
+
+            <!-- AR / 3D Object Model Switcher (Visible only in 3D Object mode) -->
+            <div id="ar-banner" class="hidden absolute bottom-24 left-1/2 -translate-x-1/2 z-20 items-center gap-1.5 rounded-full bg-light-surface border border-light-outline-variant p-1.5">
+              <span class="material-symbols-outlined text-[18px] text-light-primary pl-2" aria-hidden="true">view_in_ar</span>
+              <button type="button" data-3d-model="bench" class="model-3d-btn rounded-full px-3.5 py-1.5 font-label text-label-md bg-light-primary text-light-on-primary transition-colors duration-state-change ease-state-change whitespace-nowrap">
+                Teak Bench
+              </button>
+              <button type="button" data-3d-model="chair" class="model-3d-btn rounded-full px-3.5 py-1.5 font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change whitespace-nowrap">
+                Oak Chair
+              </button>
+              <button type="button" data-3d-model="island" class="model-3d-btn rounded-full px-3.5 py-1.5 font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change whitespace-nowrap">
+                Travertine Island
+              </button>
+            </div>
+
+            <!-- Bottom Center Floating Tactile Switcher Bar -->
+            <div role="tablist" aria-label="Media view mode" class="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 inline-flex items-center gap-1 rounded-full bg-light-surface border border-light-outline-variant p-1.5">
+              <button role="tab" id="mode-photos" aria-selected="false" data-stage-mode="photos" class="stage-mode-btn rounded-full px-4 py-2 font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change whitespace-nowrap">
+                Photos
+              </button>
+              <button role="tab" id="mode-tour" aria-selected="true" data-stage-mode="tour" class="stage-mode-btn rounded-full px-4 py-2 font-label text-label-md bg-light-on-surface text-light-surface transition-colors duration-state-change ease-state-change whitespace-nowrap">
+                360° Virtual Tour
+              </button>
+              <button role="tab" id="mode-ar" aria-selected="false" data-stage-mode="ar" class="stage-mode-btn rounded-full px-4 py-2 font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change whitespace-nowrap">
+                3D Object / AR View
+              </button>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- Two-Column Content Below (65% Left / 35% Right) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+
+          <!-- Left Column (65% width -> 8 cols) -->
+          <div class="lg:col-span-8 flex flex-col gap-14">
+
+            <!-- Title & Architectural Narrative -->
+            <section class="flex flex-col gap-5 pb-10 border-b border-light-outline-variant">
+              <span id="project-category" data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-primary">
+                Interior Commission · Completed 2026
+              </span>
+              <h1 id="project-title" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface text-balance">
+                Kebayoran Residence — Warm Oak Kitchen
+              </h1>
+              <p id="project-narrative" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
+                Designed around quiet morning rituals, this Kebayoran Baru kitchen pairs hand-fluted Indonesian white oak cabinetry with a monolithic honed Roman travertine island. Concealed pocket doors tuck away working appliances, allowing warm daylight from the adjacent courtyard to wash uninterrupted across limewash plaster walls.
+              </p>
+            </section>
+
+            <!-- Clean Specification Table -->
+            <section class="flex flex-col gap-6">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">
+                Architectural Specifications
+              </h2>
+              <div class="border-t border-b border-light-outline-variant divide-y divide-light-outline-variant">
+                <div class="py-4 grid grid-cols-1 sm:grid-cols-12 gap-2 items-baseline">
+                  <span data-design-text-token="label-md" class="sm:col-span-4 font-label text-label-md uppercase text-light-on-surface-variant">Area Size</span>
+                  <span id="spec-area" data-design-text-token="body-lg" class="sm:col-span-8 font-body text-body-lg text-light-on-surface tabular-nums">42 m² (Kitchen &amp; Dry Pantry)</span>
+                </div>
+                <div class="py-4 grid grid-cols-1 sm:grid-cols-12 gap-2 items-baseline">
+                  <span data-design-text-token="label-md" class="sm:col-span-4 font-label text-label-md uppercase text-light-on-surface-variant">Materials</span>
+                  <span id="spec-materials" data-design-text-token="body-lg" class="sm:col-span-8 font-body text-body-lg text-light-on-surface">Fluted Solid White Oak, Honed Roman Travertine, Brushed Bronze</span>
+                </div>
+                <div class="py-4 grid grid-cols-1 sm:grid-cols-12 gap-2 items-baseline">
+                  <span data-design-text-token="label-md" class="sm:col-span-4 font-label text-label-md uppercase text-light-on-surface-variant">Completion Time</span>
+                  <span id="spec-timeline" data-design-text-token="body-lg" class="sm:col-span-8 font-body text-body-lg text-light-on-surface tabular-nums">8 Weeks (Fabrication &amp; On-site Joinery)</span>
+                </div>
+                <div class="py-4 grid grid-cols-1 sm:grid-cols-12 gap-2 items-baseline">
+                  <span data-design-text-token="label-md" class="sm:col-span-4 font-label text-label-md uppercase text-light-on-surface-variant">Lighting &amp; Hardware</span>
+                  <span id="spec-lighting" data-design-text-token="body-lg" class="sm:col-span-8 font-body text-body-lg text-light-on-surface">2700K Recessed Cove LEDs, Blum Legrabox Matte Charcoal</span>
+                </div>
+              </div>
+            </section>
+
+            <!-- Interactive 2D Floor Plan Blueprint with Clickable Room Hotspots -->
+            <section class="flex flex-col gap-6">
+              <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div class="flex flex-col gap-1">
+                  <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-on-surface-variant">Spatial Layout</span>
+                  <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">
+                    Interactive 2D Floor Plan
+                  </h2>
+                </div>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant">SCALE 1:50 · NORTH ↑</span>
+              </div>
+
+              <div class="relative rounded-sm border border-light-outline-variant bg-light-surface-bright p-6 md:p-8">
+                <div class="relative w-full aspect-[16/10] border border-light-outline-variant bg-light-surface">
+                  <!-- Crisp Architectural SVG Blueprint -->
+                  <svg viewBox="0 0 800 500" class="w-full h-full" aria-label="2D architectural floor plan of Kebayoran Residence kitchen">
+                    <!-- Grid lines -->
+                    <line x1="0" y1="125" x2="800" y2="125" stroke="#EAE5DC" stroke-width="1"></line>
+                    <line x1="0" y1="250" x2="800" y2="250" stroke="#EAE5DC" stroke-width="1"></line>
+                    <line x1="0" y1="375" x2="800" y2="375" stroke="#EAE5DC" stroke-width="1"></line>
+                    <line x1="200" y1="0" x2="200" y2="500" stroke="#EAE5DC" stroke-width="1"></line>
+                    <line x1="400" y1="0" x2="400" y2="500" stroke="#EAE5DC" stroke-width="1"></line>
+                    <line x1="600" y1="0" x2="600" y2="500" stroke="#EAE5DC" stroke-width="1"></line>
+
+                    <!-- Outer Structural Walls -->
+                    <rect x="40" y="40" width="720" height="420" fill="none" stroke="#1C1B1A" stroke-width="3"></rect>
+                    <!-- Courtyard Glass Wall (Left) -->
+                    <line x1="40" y1="110" x2="40" y2="380" stroke="#884630" stroke-width="5"></line>
+                    <!-- Dry Pantry Partition -->
+                    <line x1="560" y1="40" x2="560" y2="280" stroke="#1C1B1A" stroke-width="2"></line>
+                    <line x1="560" y1="360" x2="560" y2="460" stroke="#1C1B1A" stroke-width="2"></line>
+                    <!-- Rear Cabinetry Wall -->
+                    <rect x="48" y="48" width="490" height="62" fill="#EAE5DC" stroke="#1C1B1A" stroke-width="1"></rect>
+                    <!-- Monolithic Travertine Island -->
+                    <rect x="190" y="210" width="270" height="96" fill="#F2EFE8" stroke="#1C1B1A" stroke-width="1.5"></rect>
+                    <!-- Sink cutout -->
+                    <rect x="230" y="232" width="68" height="46" fill="none" stroke="#7D766F" stroke-width="1"></rect>
+                    <!-- Pantry Counters -->
+                    <rect x="678" y="48" width="74" height="320" fill="#EAE5DC" stroke="#1C1B1A" stroke-width="1"></rect>
+
+                    <!-- Architectural Labels -->
+                    <text x="290" y="84" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#57524E" text-anchor="middle" letter-spacing="1">OAK TALL CABINETRY</text>
+                    <text x="325" y="264" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#1C1B1A" text-anchor="middle" letter-spacing="1">TRAVERTINE ISLAND (3.2m)</text>
+                    <text x="655" y="210" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#57524E" text-anchor="middle" letter-spacing="1">DRY PANTRY</text>
+                    <text x="115" y="260" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#884630" text-anchor="middle" letter-spacing="1">COURTYARD</text>
+                  </svg>
+
+                  <!-- Clickable Blueprint Hotspots -->
+                  <button type="button" data-bp-btn="0" class="bp-pin absolute -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-light-primary text-light-on-primary font-mono text-mono-md flex items-center justify-center border border-light-surface transition-transform hover:scale-110" aria-label="Zone A: Travertine Island">A</button>
+
+                  <button type="button" data-bp-btn="1" class="bp-pin absolute -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-light-surface text-light-on-surface font-mono text-mono-md flex items-center justify-center border border-light-on-surface transition-transform hover:scale-110" aria-label="Zone B: Oak Tall Cabinetry">B</button>
+
+                  <button type="button" data-bp-btn="2" class="bp-pin absolute -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-light-surface text-light-on-surface font-mono text-mono-md flex items-center justify-center border border-light-on-surface transition-transform hover:scale-110" aria-label="Zone C: Dry Pantry">C</button>
+
+                  <button type="button" data-bp-btn="3" class="bp-pin absolute -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-light-surface text-light-on-surface font-mono text-mono-md flex items-center justify-center border border-light-on-surface transition-transform hover:scale-110" aria-label="Zone D: Courtyard Threshold">D</button>
+                </div>
+
+                <!-- Selected Zone Detail Bar -->
+                <div class="mt-6 pt-5 border-t border-light-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div class="flex flex-col gap-1">
+                    <span id="bp-zone-tag" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-primary">Zone A · Central Anchor</span>
+                    <h3 id="bp-zone-title" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface text-balance">Monolithic Travertine Island (3.2m × 1.1m)</h3>
+                    <p id="bp-zone-desc" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Seats four comfortably with an integrated bronze prep sink and concealed induction zone.</p>
+                  </div>
+                  <span id="bp-zone-dim" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant whitespace-nowrap">14.2 m² Zone</span>
+                </div>
+              </div>
+            </section>
+
+          </div>
+
+          <!-- Right Column (35% width -> 4 cols, Sticky Summary Card, no drop shadow) -->
+          <aside class="lg:col-span-4 lg:sticky lg:top-28">
+            <div class="rounded-sm border border-light-outline-variant bg-light-surface-bright p-8 flex flex-col gap-7">
+              <div class="flex flex-col gap-2 pb-6 border-b border-light-outline-variant">
+                <span id="price-label" data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-on-surface-variant">Estimated Package Price</span>
+                <div id="project-price" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface tabular-nums">
+                  IDR 265.0M
+                </div>
+                <p id="project-price-note" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                  Turnkey architectural design, custom solid oak millwork, travertine slab, and installation.
+                </p>
+              </div>
+
+              <!-- Mini KPR / Installment Simulator -->
+              <div class="flex flex-col gap-5">
+                <div class="flex items-center justify-between gap-4">
+                  <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-on-surface-variant">Mini KPR Simulator</span>
+                  <span id="mini-tenor-label" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">10 Years</span>
+                </div>
+
+                <input id="mini-tenor-slider" type="range" min="5" max="15" value="10" step="5" aria-label="Installment tenor in years" class="editorial-range w-full">
+
+                <div class="grid grid-cols-3 font-body text-body-sm text-light-on-surface-variant tabular-nums">
+                  <span class="text-left">5 yr</span>
+                  <span class="text-center">10 yr</span>
+                  <span class="text-right">15 yr</span>
+                </div>
+
+                <div class="rounded-sm bg-light-surface-container p-4 flex items-center justify-between gap-4">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Est. Monthly</span>
+                  <span id="mini-kpr-value" data-design-text-token="title-lg" class="font-title text-title-lg text-light-primary tabular-nums whitespace-nowrap">IDR 3.1M / mo</span>
+                </div>
+              </div>
+
+              <!-- Solid Charcoal CTA Button -->
+              <div class="flex flex-col gap-3 pt-2">
+                <button type="button" data-open-consult-modal class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-charcoal text-alabaster px-4 py-4 font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-charcoal">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat</span>
+                  <span data-design-text-token="label-md">Consult This Design via WhatsApp</span>
+                </button>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-center">
+                  Direct architect response within 15 minutes.
+                </span>
+              </div>
+            </div>
+          </aside>
+
+        </div>
+      </div>
+    </main>
+
+    <!-- Editorial Footer (Shell Parity) -->
+    <footer class="bg-light-surface border-t border-light-outline-variant">
+      <div class="max-w-[1360px] mx-auto px-6 md:px-12 py-16 md:py-20 flex flex-col gap-12">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-light-outline-variant items-start">
+          <div class="md:col-span-6 flex flex-col gap-4">
+            <span data-design-text-token="headline-lg" class="font-display text-headline-lg-mobile md:text-headline-lg tracking-wide text-light-on-surface uppercase">
+              Atelier Ruang
+            </span>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant max-w-sm text-pretty">
+              An architectural interior studio and boutique property curator rooted in South Jakarta.
+            </p>
+          </div>
+
+          <div class="md:col-span-3 flex flex-col gap-2">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant mb-1">Studio &amp; Gallery</span>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">
+              Jl. Kemang Raya No. 42<br>
+              Bangka, Mampang Prapatan<br>
+              Jakarta Selatan 12730
+            </p>
+          </div>
+
+          <div class="md:col-span-3 flex flex-col gap-2">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant mb-1">Direct Inquiries</span>
+            <a href="tel:+628119420880" class="font-body text-body-md text-light-on-surface hover:text-light-primary transition-colors duration-state-change ease-state-change tabular-nums">
+              WhatsApp: +62 811 9420 880
+            </a>
+            <a href="mailto:studio@atelierruang.id" class="font-body text-body-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+              studio@atelierruang.id
+            </a>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+            © 2026 Atelier Ruang. All rights reserved.
+          </span>
+          <div class="flex items-center gap-8">
+            <a href="index.html#catalog" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface">Instagram</a>
+            <a href="index.html#estimator" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface">Privacy</a>
+            <a href="index.html#transformation" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface">Terms</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- WhatsApp Consultation Modal (Solid Alabaster, 1px border) -->
+  <div id="consult-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-light-on-surface/50 p-6" role="dialog" aria-modal="true" aria-labelledby="consult-modal-title">
+    <div class="bg-light-surface border border-light-outline-variant rounded-sm max-w-md w-full p-8 flex flex-col gap-6">
+      <div class="flex items-start justify-between gap-4">
+        <div class="flex flex-col gap-1">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-primary">Direct Architect Consultation</span>
+          <h3 id="consult-modal-title" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Kebayoran Residence</h3>
+        </div>
+        <button type="button" data-close-consult-modal aria-label="Close dialog" class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface hover:border-light-on-surface">
+          <span class="material-symbols-outlined text-[18px]">close</span>
+        </button>
+      </div>
+      <p id="consult-modal-desc" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+        Share your WhatsApp number to receive the full Kebayoran Residence CAD floor plan and material sample schedule.
+      </p>
+      <form id="consult-form" class="flex flex-col gap-4">
+        <input type="tel" inputmode="numeric" required placeholder="+62 812 3456 7890" class="w-full rounded-sm border border-light-outline-variant bg-light-surface-bright px-4 py-3 font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary tabular-nums">
+        <button type="submit" class="w-full rounded-full bg-charcoal text-alabaster px-6 py-3 font-label text-label-lg hover:bg-light-primary transition-colors">
+          Connect on WhatsApp
+        </button>
+        <p id="consult-status" class="hidden font-body text-body-sm text-light-primary">
+          Request received. Our lead architect will message you shortly.
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/vendor/three.min.js" defer></script>
+  <script src="js/viewer3d.js" defer></script>
+  <script src="js/detail.js" defer></script>
+
+
+</body></html>
