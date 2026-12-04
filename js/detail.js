@@ -1,5 +1,31 @@
 (function () {
-  // 0. Project Catalog Data (for ?project=<slug> navigation from index.html)
+  // 0a. Mobile Navigation Drawer Toggle
+  const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const mobileMenuIcon = document.getElementById('mobile-menu-icon');
+
+  function setMobileMenuOpen(isOpen) {
+    if (!mobileMenu || !mobileMenuToggle) return;
+    mobileMenu.classList.toggle('hidden', !isOpen);
+    mobileMenuToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    if (mobileMenuIcon) {
+      mobileMenuIcon.textContent = isOpen ? 'close' : 'menu';
+    }
+  }
+
+  if (mobileMenuToggle && mobileMenu) {
+    mobileMenuToggle.addEventListener('click', function () {
+      setMobileMenuOpen(mobileMenu.classList.contains('hidden'));
+    });
+
+    document.querySelectorAll('[data-mobile-nav-link]').forEach(function (link) {
+      link.addEventListener('click', function () {
+        setMobileMenuOpen(false);
+      });
+    });
+  }
+
+  // 0b. Project Catalog Data (for ?project=<slug> navigation from index.html)
   const PROJECTS = {
     'kebayoran-kitchen': {
       title: 'Kebayoran Residence \u2014 Warm Oak Kitchen',
@@ -362,7 +388,10 @@
       arBanner.classList.add('flex');
       ensureStage3DViewer();
       if (stage3dViewer) {
-        stage3dViewer.resize();
+        window.requestAnimationFrame(function () {
+          stage3dViewer.resize();
+          stage3dViewer.resetView();
+        });
       }
     }
   }
@@ -550,6 +579,18 @@
 
   document.querySelectorAll('[data-close-consult-modal]').forEach(function (btn) {
     btn.addEventListener('click', closeConsultModal);
+  });
+
+  if (consultModal) {
+    consultModal.addEventListener('click', function (e) {
+      if (e.target === consultModal) closeConsultModal();
+    });
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && consultModal && !consultModal.classList.contains('hidden')) {
+      closeConsultModal();
+    }
   });
 
   if (consultForm) {

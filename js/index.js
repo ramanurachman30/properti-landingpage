@@ -1,4 +1,30 @@
 (function () {
+  // 0. Mobile Navigation Drawer Toggle
+  const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const mobileMenuIcon = document.getElementById('mobile-menu-icon');
+
+  function setMobileMenuOpen(isOpen) {
+    if (!mobileMenu || !mobileMenuToggle) return;
+    mobileMenu.classList.toggle('hidden', !isOpen);
+    mobileMenuToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    if (mobileMenuIcon) {
+      mobileMenuIcon.textContent = isOpen ? 'close' : 'menu';
+    }
+  }
+
+  if (mobileMenuToggle && mobileMenu) {
+    mobileMenuToggle.addEventListener('click', function () {
+      setMobileMenuOpen(mobileMenu.classList.contains('hidden'));
+    });
+
+    document.querySelectorAll('[data-mobile-nav-link]').forEach(function (link) {
+      link.addEventListener('click', function () {
+        setMobileMenuOpen(false);
+      });
+    });
+  }
+
   // 1. Catalog Split Tabs
   const tabs = document.querySelectorAll('.catalog-tab');
   const panels = {
@@ -33,13 +59,12 @@
     });
   });
 
-  const propNavLink = document.querySelector('[data-nav-tab="properties"]');
-  if (propNavLink) {
+  document.querySelectorAll('[data-nav-tab="properties"]').forEach(function (propNavLink) {
     propNavLink.addEventListener('click', function () {
       const propTab = document.getElementById('tab-properties');
       if (propTab) activateTab(propTab);
     });
-  }
+  });
 
   // Activate Properties tab when navigated via ?tab=properties
   const urlParams = new URLSearchParams(window.location.search);
@@ -204,8 +229,10 @@
 
     ensureModal3DViewer();
     if (modal3dViewer) {
-      modal3dViewer.resize();
-      modal3dViewer.resetView();
+      window.requestAnimationFrame(function () {
+        modal3dViewer.resize();
+        modal3dViewer.resetView();
+      });
     }
   }
 

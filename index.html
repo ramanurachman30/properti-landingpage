@@ -10,12 +10,12 @@
   <link rel="stylesheet" href="css/index.css">
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary selection:text-light-on-primary">
-  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="min-h-screen flex flex-col">
 
     <!-- Minimalist Navbar -->
     <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
-      <div class="max-w-[1360px] mx-auto px-6 md:px-12 h-20 flex items-center justify-between gap-6">
-        <a href="#top" class="font-headline text-headline-sm tracking-wide text-light-on-surface uppercase whitespace-nowrap">
+      <div class="max-w-[1360px] mx-auto px-4 sm:px-6 md:px-12 h-16 md:h-20 flex items-center justify-between gap-4">
+        <a href="#top" class="font-headline text-[20px] sm:text-headline-sm tracking-wide text-light-on-surface uppercase whitespace-nowrap">
           <span data-design-text-token="headline-sm">Atelier Ruang</span>
         </a>
 
@@ -34,41 +34,60 @@
           </a>
         </nav>
 
-        <!-- COMPONENT: button-secondary -->
-        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" data-scroll-to="estimator" class="inline-flex items-center justify-center rounded-full border border-light-on-surface bg-transparent text-light-on-surface px-6 py-2.5 transition-colors duration-state-change ease-state-change hover:bg-light-on-surface hover:text-light-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-on-surface whitespace-nowrap">
-          <span data-design-text-token="label-lg" class="font-label text-label-lg">Book Site Visit</span>
-        </button>
+        <div class="flex items-center gap-2.5">
+          <!-- COMPONENT: button-secondary -->
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" data-scroll-to="estimator" class="hidden sm:inline-flex items-center justify-center rounded-full border border-light-on-surface bg-transparent text-light-on-surface px-5 md:px-6 py-2 md:py-2.5 transition-colors duration-state-change ease-state-change hover:bg-light-on-surface hover:text-light-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-on-surface whitespace-nowrap">
+            <span data-design-text-token="label-lg" class="font-label text-label-md md:text-label-lg">Book Site Visit</span>
+          </button>
+
+          <button id="mobile-menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface hover:border-light-on-surface transition-colors">
+            <span id="mobile-menu-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+        </div>
       </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <nav id="mobile-menu" aria-label="Mobile navigation" class="hidden md:hidden border-t border-light-outline-variant bg-light-surface px-4 py-4">
+        <div class="flex flex-col gap-1">
+          <a href="#catalog" data-mobile-nav-link class="py-2.5 px-2 font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors">Interior</a>
+          <a href="#catalog" data-nav-tab="properties" data-mobile-nav-link class="py-2.5 px-2 font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors">Properties</a>
+          <a href="#estimator" data-mobile-nav-link class="py-2.5 px-2 font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors">Calculator</a>
+          <a href="#transformation" data-mobile-nav-link class="py-2.5 px-2 font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors">Process</a>
+          <button type="button" data-scroll-to="estimator" data-mobile-nav-link class="mt-3 w-full inline-flex items-center justify-center rounded-full border border-light-on-surface bg-transparent text-light-on-surface px-5 py-2.5 font-label text-label-lg hover:bg-light-on-surface hover:text-light-surface transition-colors">
+            Book Site Visit
+          </button>
+        </div>
+      </nav>
     </header>
 
     <main id="top" class="flex-1">
 
       <!-- Asymmetric Hero Section -->
       <section class="border-b border-light-outline-variant">
-        <div class="max-w-[1360px] mx-auto px-6 md:px-12 py-12 md:py-20">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        <div class="max-w-[1360px] mx-auto px-4 sm:px-6 md:px-12 py-10 md:py-20">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
 
             <!-- Left Editorial Column (5 cols) -->
-            <div class="lg:col-span-5 flex flex-col items-start gap-8">
-              <div class="flex flex-col gap-6">
+            <div class="lg:col-span-5 flex flex-col items-start gap-7 md:gap-8">
+              <div class="flex flex-col gap-5 md:gap-6">
                 <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-on-surface-variant">
                   South Jakarta · Interior &amp; Boutique Property
                 </span>
                 <!-- COMPONENT: typography-display -->
-                <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-light-on-surface text-balance">Spaces crafted for quiet living.</h1>
-                <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
+                <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-[40px] leading-[44px] sm:text-display-lg-mobile lg:text-display-lg text-light-on-surface text-balance">Spaces crafted for quiet living.</h1>
+                <p data-design-text-token="body-lg" class="font-body text-body-md sm:text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
                   We shape serene residences and bespoke interiors around natural daylight, honed travertine, and honest Indonesian timber.
                 </p>
               </div>
 
-              <div class="flex flex-wrap items-center gap-6">
+              <div class="w-full sm:w-auto flex flex-wrap items-center gap-4">
                 <!-- COMPONENT: button-primary -->
-                <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" data-scroll-to="catalog" class="inline-flex items-center justify-center rounded-full bg-light-primary text-light-on-primary px-8 py-3.5 transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" data-scroll-to="catalog" class="w-full sm:w-auto inline-flex items-center justify-center rounded-full bg-light-primary text-light-on-primary px-8 py-3.5 transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
                   <span data-design-text-token="label-lg" class="font-label text-label-lg">Explore Curated Works</span>
                 </button>
               </div>
 
-              <div class="w-full pt-8 border-t border-light-outline-variant grid grid-cols-2 gap-6">
+              <div class="w-full pt-7 md:pt-8 border-t border-light-outline-variant grid grid-cols-2 gap-6">
                 <div class="flex flex-col gap-1">
                   <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface tabular-nums">42+</span>
                   <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Completed residences</span>
@@ -85,7 +104,7 @@
               <div class="relative overflow-hidden rounded-sm bg-light-surface-container aspect-[4/5] lg:aspect-[5/6]">
                 <img src="images/hero-living.jpg" alt="Warm Japandi living room with natural afternoon sunlight shadows on plaster walls and travertine coffee table" class="w-full h-full object-cover">
                 <!-- Floating bottom-left interactive badge (solid alabaster, no glassmorphism) -->
-                <button type="button" data-tour-title="Kebayoran Residence — Warm Oak Kitchen" data-tour-desc="Interactive 360° spatial walkthrough with natural daylight simulation." data-tour-url="detail.html" class="absolute bottom-6 left-6 inline-flex items-center gap-2.5 rounded-full bg-light-surface text-light-on-surface border border-light-outline-variant px-5 py-2.5 transition-colors duration-state-change ease-state-change hover:border-light-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+                <button type="button" data-tour-title="Kebayoran Residence — Warm Oak Kitchen" data-tour-desc="Interactive 360° spatial walkthrough with natural daylight simulation." data-tour-url="detail.html" class="absolute bottom-4 left-4 sm:bottom-6 sm:left-6 inline-flex items-center gap-2 rounded-full bg-light-surface text-light-on-surface border border-light-outline-variant px-4 py-2 sm:px-5 sm:py-2.5 transition-colors duration-state-change ease-state-change hover:border-light-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
                   <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">view_in_ar</span>
                   <span data-design-text-token="label-md" class="font-label text-label-md">Explore in 3D View</span>
                 </button>
@@ -98,8 +117,8 @@
 
       <!-- Curated Catalog (Split Tabs + Asymmetric 3-Card Masonry Grid) -->
       <section id="catalog" class="border-b border-light-outline-variant">
-        <div class="max-w-[1360px] mx-auto px-6 md:px-12 py-16 md:py-24">
-          <div class="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-12">
+        <div class="max-w-[1360px] mx-auto px-4 sm:px-6 md:px-12 py-12 md:py-24">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 md:gap-8 mb-10 md:mb-12">
             <div class="flex flex-col gap-3 max-w-xl">
               <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-on-surface-variant">Curated Catalog</span>
               <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface text-balance">
@@ -113,17 +132,17 @@
 
           <!-- COMPONENT: tabs-horizontal -->
           <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="w-full">
-            <div role="tablist" aria-label="Catalog categories" class="flex items-center gap-8 border-b border-light-outline-variant">
-              <button role="tab" id="tab-interior" aria-selected="true" aria-controls="panel-interior" tabindex="0" class="catalog-tab pb-4 border-b-2 border-light-primary text-light-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+            <div role="tablist" aria-label="Catalog categories" class="flex items-center gap-6 sm:gap-8 border-b border-light-outline-variant overflow-x-auto">
+              <button role="tab" id="tab-interior" aria-selected="true" aria-controls="panel-interior" tabindex="0" class="catalog-tab pb-4 border-b-2 border-light-primary text-light-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary whitespace-nowrap">
                 <span data-design-text-token="label-lg" class="font-label text-label-lg">Interior Projects</span>
               </button>
-              <button role="tab" id="tab-properties" aria-selected="false" aria-controls="panel-properties" tabindex="-1" class="catalog-tab pb-4 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+              <button role="tab" id="tab-properties" aria-selected="false" aria-controls="panel-properties" tabindex="-1" class="catalog-tab pb-4 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary whitespace-nowrap">
                 <span data-design-text-token="label-lg" class="font-label text-label-lg">Property Listings</span>
               </button>
             </div>
 
             <!-- Panel 1: Interior Projects (Asymmetric 3-card masonry grid) -->
-            <div role="tabpanel" id="panel-interior" aria-labelledby="tab-interior" tabindex="0" class="pt-12">
+            <div role="tabpanel" id="panel-interior" aria-labelledby="tab-interior" tabindex="0" class="pt-8 md:pt-12">
               <div class="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10 items-start">
 
                 <!-- Card 1 (Tall Portrait) -->
@@ -138,7 +157,7 @@
                       <a href="detail.html?project=rumah-teduh" class="hover:text-light-primary transition-colors duration-state-change ease-state-change">Rumah Teduh Pavilion</a>
                     </h3>
                   </header>
-                  <footer class="flex items-center justify-between gap-4 pt-4 border-t border-light-outline-variant">
+                  <footer class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-light-outline-variant">
                     <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface tabular-nums">From IDR 480M</span>
                     <button type="button" data-tour-title="Rumah Teduh Pavilion — Kemang" data-tour-desc="185 m² full-home teak and limewash interior renovation." data-tour-url="detail.html?project=rumah-teduh" class="inline-flex items-center gap-2 rounded-full border border-light-outline-variant bg-transparent text-light-on-surface px-4 py-1.5 transition-colors duration-state-change ease-state-change hover:border-light-on-surface">
                       <span class="material-symbols-outlined text-[16px]" aria-hidden="true">view_in_ar</span>
@@ -158,7 +177,7 @@
                       <a href="detail.html?project=travertine-loft" class="hover:text-light-primary transition-colors duration-state-change ease-state-change">The Travertine Loft</a>
                     </h3>
                   </header>
-                  <footer class="flex items-center justify-between gap-4 pt-4 border-t border-light-outline-variant">
+                  <footer class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-light-outline-variant">
                     <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface tabular-nums">From IDR 320M</span>
                     <button type="button" data-tour-title="The Travertine Loft — Senopati" data-tour-desc="110 m² urban apartment with monolithic honed travertine kitchen." data-tour-url="detail.html?project=travertine-loft" class="inline-flex items-center gap-2 rounded-full border border-light-outline-variant bg-transparent text-light-on-surface px-4 py-1.5 transition-colors duration-state-change ease-state-change hover:border-light-on-surface">
                       <span class="material-symbols-outlined text-[16px]" aria-hidden="true">view_in_ar</span>
@@ -178,7 +197,7 @@
                       <a href="detail.html?project=kayu-manis" class="hover:text-light-primary transition-colors duration-state-change ease-state-change">Kayu Manis Suite</a>
                     </h3>
                   </header>
-                  <footer class="flex items-center justify-between gap-4 pt-4 border-t border-light-outline-variant">
+                  <footer class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-light-outline-variant">
                     <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface tabular-nums">From IDR 215M</span>
                     <button type="button" data-tour-title="Kayu Manis Suite — Cilandak" data-tour-desc="72 m² private primary suite with custom solid oak joinery." data-tour-url="detail.html?project=kayu-manis" class="inline-flex items-center gap-2 rounded-full border border-light-outline-variant bg-transparent text-light-on-surface px-4 py-1.5 transition-colors duration-state-change ease-state-change hover:border-light-on-surface">
                       <span class="material-symbols-outlined text-[16px]" aria-hidden="true">view_in_ar</span>
@@ -191,7 +210,7 @@
             </div>
 
             <!-- Panel 2: Property Listings (Hidden by default) -->
-            <div role="tabpanel" id="panel-properties" aria-labelledby="tab-properties" tabindex="0" hidden class="pt-12">
+            <div role="tabpanel" id="panel-properties" aria-labelledby="tab-properties" tabindex="0" hidden class="pt-8 md:pt-12">
               <div class="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10 items-start">
 
                 <!-- Property 1 -->
@@ -205,7 +224,7 @@
                       <a href="detail.html?project=surya-townhouse" class="hover:text-light-primary transition-colors duration-state-change ease-state-change">Surya Townhouse IV</a>
                     </h3>
                   </header>
-                  <footer class="flex items-center justify-between gap-4 pt-4 border-t border-light-outline-variant">
+                  <footer class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-light-outline-variant">
                     <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface tabular-nums">From IDR 6.8B</span>
                     <button type="button" data-tour-title="Surya Townhouse IV — Dharmawangsa" data-tour-desc="320 m² turnkey boutique residence with private courtyard." data-tour-url="detail.html?project=surya-townhouse" class="inline-flex items-center gap-2 rounded-full border border-light-outline-variant bg-transparent text-light-on-surface px-4 py-1.5 transition-colors duration-state-change ease-state-change hover:border-light-on-surface">
                       <span class="material-symbols-outlined text-[16px]" aria-hidden="true">view_in_ar</span>
@@ -225,7 +244,7 @@
                       <a href="detail.html?project=taman-hening" class="hover:text-light-primary transition-colors duration-state-change ease-state-change">Taman Hening Villa</a>
                     </h3>
                   </header>
-                  <footer class="flex items-center justify-between gap-4 pt-4 border-t border-light-outline-variant">
+                  <footer class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-light-outline-variant">
                     <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface tabular-nums">From IDR 8.4B</span>
                     <button type="button" data-tour-title="Taman Hening Villa — Pondok Indah" data-tour-desc="410 m² architectural courtyard home with reflection pool." data-tour-url="detail.html?project=taman-hening" class="inline-flex items-center gap-2 rounded-full border border-light-outline-variant bg-transparent text-light-on-surface px-4 py-1.5 transition-colors duration-state-change ease-state-change hover:border-light-on-surface">
                       <span class="material-symbols-outlined text-[16px]" aria-hidden="true">view_in_ar</span>
@@ -245,7 +264,7 @@
                       <a href="detail.html?project=karya-sky" class="hover:text-light-primary transition-colors duration-state-change ease-state-change">Karya Sky Residence</a>
                     </h3>
                   </header>
-                  <footer class="flex items-center justify-between gap-4 pt-4 border-t border-light-outline-variant">
+                  <footer class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-light-outline-variant">
                     <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface tabular-nums">From IDR 4.5B</span>
                     <button type="button" data-tour-title="Karya Sky Residence — Antasari" data-tour-desc="215 m² double-height penthouse with curated furnishings." data-tour-url="detail.html?project=karya-sky" class="inline-flex items-center gap-2 rounded-full border border-light-outline-variant bg-transparent text-light-on-surface px-4 py-1.5 transition-colors duration-state-change ease-state-change hover:border-light-on-surface">
                       <span class="material-symbols-outlined text-[16px]" aria-hidden="true">view_in_ar</span>
@@ -263,8 +282,8 @@
 
       <!-- Interactive Cost & KPR Estimator (Travertine Stone Surface) -->
       <section id="estimator" class="bg-light-surface-container border-b border-light-outline-variant">
-        <div class="max-w-[1360px] mx-auto px-6 md:px-12 py-16 md:py-24">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <div class="max-w-[1360px] mx-auto px-4 sm:px-6 md:px-12 py-12 md:py-24">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
 
             <!-- Left Column: Controls (6 cols) -->
             <div class="lg:col-span-6 flex flex-col gap-10">
@@ -315,7 +334,7 @@
             </div>
 
             <!-- Right Column: Breakdown & WhatsApp Lead Capture (6 cols) -->
-            <div class="lg:col-span-6 bg-light-surface border border-light-outline-variant rounded-sm p-8 md:p-10 flex flex-col gap-8">
+            <div class="lg:col-span-6 bg-light-surface border border-light-outline-variant rounded-sm p-5 sm:p-8 md:p-10 flex flex-col gap-7 sm:gap-8">
               <div class="flex flex-col gap-2 pb-6 border-b border-light-outline-variant">
                 <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-on-surface-variant">Estimated Investment</span>
                 <div id="total-estimate" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface tabular-nums">
@@ -367,8 +386,8 @@
 
       <!-- Before & After Renovation Showcase -->
       <section id="transformation" class="border-b border-light-outline-variant">
-        <div class="max-w-[1360px] mx-auto px-6 md:px-12 py-16 md:py-24">
-          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div class="max-w-[1360px] mx-auto px-4 sm:px-6 md:px-12 py-12 md:py-24">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8 md:mb-10">
             <div class="flex flex-col gap-3 max-w-xl">
               <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-on-surface-variant">The Craftsmanship</span>
               <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface text-balance">
@@ -381,7 +400,7 @@
           </div>
 
           <!-- Interactive Split-Screen Image Comparison Slider -->
-          <div id="compare-container" class="relative w-full overflow-hidden rounded-sm border border-light-outline-variant bg-light-surface-container aspect-[16/9] select-none">
+          <div id="compare-container" class="relative w-full overflow-hidden rounded-sm border border-light-outline-variant bg-light-surface-container aspect-[4/3] sm:aspect-[16/9] select-none">
             <!-- After Image (Base Layer) -->
             <img src="images/renovation-after.jpg" alt="Finished warm wooden Japandi interior with oak wall paneling and linen seating" class="absolute inset-0 w-full h-full object-cover pointer-events-none">
             <!-- Before Image (Clipped Layer) -->
@@ -390,16 +409,16 @@
             </div>
 
             <!-- Solid Alabaster Labels (No glassmorphism) -->
-            <span data-design-text-token="label-sm" class="absolute top-5 left-5 z-10 rounded-full bg-light-surface border border-light-outline-variant px-3.5 py-1.5 font-label text-label-sm uppercase text-light-on-surface pointer-events-none">
+            <span data-design-text-token="label-sm" class="absolute top-3 left-3 sm:top-5 sm:left-5 z-10 rounded-full bg-light-surface border border-light-outline-variant px-2.5 py-1 sm:px-3.5 sm:py-1.5 font-label text-[10px] sm:text-label-sm uppercase text-light-on-surface pointer-events-none">
               Before · Raw Shell
             </span>
-            <span data-design-text-token="label-sm" class="absolute top-5 right-5 z-10 rounded-full bg-light-surface border border-light-outline-variant px-3.5 py-1.5 font-label text-label-sm uppercase text-light-on-surface pointer-events-none">
-              After · Finished Timber
+            <span data-design-text-token="label-sm" class="absolute top-3 right-3 sm:top-5 sm:right-5 z-10 rounded-full bg-light-surface border border-light-outline-variant px-2.5 py-1 sm:px-3.5 sm:py-1.5 font-label text-[10px] sm:text-label-sm uppercase text-light-on-surface pointer-events-none">
+              After · Finished
             </span>
 
             <!-- Divider Line & Handle -->
             <div id="compare-divider" class="absolute top-0 bottom-0 z-20 w-px bg-light-surface pointer-events-none">
-              <div class="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-light-surface border border-light-on-surface flex items-center justify-center text-light-on-surface">
+              <div class="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-light-surface border border-light-on-surface flex items-center justify-center text-light-on-surface">
                 <span class="material-symbols-outlined text-[20px]" aria-hidden="true">compare_arrows</span>
               </div>
             </div>
@@ -414,7 +433,7 @@
 
     <!-- Editorial Footer -->
     <footer class="bg-light-surface">
-      <div class="max-w-[1360px] mx-auto px-6 md:px-12 py-16 md:py-20 flex flex-col gap-12">
+      <div class="max-w-[1360px] mx-auto px-4 sm:px-6 md:px-12 py-12 md:py-20 flex flex-col gap-10 md:gap-12">
         <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-light-outline-variant items-start">
           <div class="md:col-span-6 flex flex-col gap-4">
             <span data-design-text-token="headline-lg" class="font-display text-headline-lg-mobile md:text-headline-lg tracking-wide text-light-on-surface uppercase">
@@ -461,64 +480,75 @@
   </div>
 
   <!-- 3D Tour Preview Modal (Solid Alabaster, no glassmorphism) -->
-  <div id="tour-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-light-on-surface/50 p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="tour-modal-title">
-    <div class="bg-light-surface border border-light-outline-variant rounded-sm max-w-3xl w-full p-6 sm:p-8 flex flex-col gap-5">
-      <div class="flex items-start justify-between gap-4">
-        <div class="flex flex-col gap-1">
-          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-primary">Interactive 3D Object Preview · Drag 360°</span>
-          <h3 id="tour-modal-title" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Space Title</h3>
+  <div id="tour-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-light-on-surface/50 p-3 sm:p-6 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="tour-modal-title">
+    <div class="bg-light-surface border border-light-outline-variant rounded-sm max-w-3xl w-full max-h-[92dvh] overflow-y-auto p-4 sm:p-7 flex flex-col gap-4 my-auto">
+      <div class="flex items-start justify-between gap-3">
+        <div class="flex flex-col gap-0.5 min-w-0">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-primary">Interactive 3D Preview</span>
+          <h3 id="tour-modal-title" data-design-text-token="headline-sm" class="font-headline text-[20px] leading-[26px] sm:text-headline-sm text-light-on-surface">Space Title</h3>
         </div>
-        <button type="button" data-close-tour-modal aria-label="Close dialog" class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface hover:border-light-on-surface">
+        <button type="button" data-close-tour-modal aria-label="Close dialog" class="shrink-0 inline-flex items-center justify-center w-9 h-9 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface hover:border-light-on-surface">
           <span class="material-symbols-outlined text-[18px]">close</span>
         </button>
       </div>
 
-      <!-- Live Rotatable 3D Model Canvas -->
-      <div class="relative w-full h-[320px] sm:h-[400px] rounded-sm border border-light-outline-variant bg-light-surface-container-low overflow-hidden">
-        <div id="modal-3d-viewer" class="w-full h-full"></div>
+      <!-- Live Rotatable 3D Model Canvas (100% unobstructed touch surface on mobile) -->
+      <div class="rounded-sm border border-light-outline-variant bg-light-surface-container-low overflow-hidden flex flex-col">
+        <div class="relative w-full h-[270px] sm:h-[370px]">
+          <div id="modal-3d-viewer" class="viewer3d-stage w-full h-full"></div>
 
-        <!-- Top-left Angle & Interaction Hint -->
-        <div class="absolute top-3 left-3 z-10 rounded-sm bg-light-surface border border-light-outline-variant px-3 py-1.5 pointer-events-none flex flex-col gap-0.5">
-          <span id="modal-3d-name" class="font-title text-body-sm font-semibold text-light-on-surface">Teak &amp; Linen Lounge Bench</span>
-          <span id="modal-3d-angle" class="font-mono text-[11px] text-light-on-surface-variant tabular-nums">Drag 360° · Scroll to zoom</span>
+          <!-- Compact non-blocking info badge -->
+          <div class="absolute top-2.5 left-2.5 sm:top-3 sm:left-3 z-10 rounded-sm bg-light-surface/95 border border-light-outline-variant px-2.5 py-1 pointer-events-none flex flex-col">
+            <span id="modal-3d-name" class="font-title text-[12px] sm:text-body-sm font-semibold text-light-on-surface">Teak &amp; Linen Lounge Bench</span>
+            <span id="modal-3d-angle" class="font-mono text-[10px] sm:text-[11px] text-light-on-surface-variant tabular-nums">Drag 360° · Pinch to zoom</span>
+          </div>
+
+          <!-- Compact non-blocking swipe hint -->
+          <div class="absolute bottom-2.5 left-2.5 sm:bottom-3 sm:left-3 z-10 rounded-full bg-light-surface/95 border border-light-outline-variant px-2.5 py-1 pointer-events-none inline-flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-[14px] text-light-primary" aria-hidden="true">360</span>
+            <span class="font-label text-[11px] text-light-on-surface-variant">Geser untuk putar 360°</span>
+          </div>
         </div>
 
-        <!-- Top-right Orbit Controls -->
-        <div class="absolute top-3 right-3 z-10 flex items-center gap-1 rounded-full bg-light-surface border border-light-outline-variant p-1">
-          <button type="button" data-modal-3d-pan="-1" aria-label="Rotate left" class="w-7 h-7 rounded-full flex items-center justify-center text-light-on-surface hover:bg-light-surface-container transition-colors">
-            <span class="material-symbols-outlined text-[16px]">rotate_left</span>
-          </button>
-          <button type="button" data-modal-3d-pan="1" aria-label="Rotate right" class="w-7 h-7 rounded-full flex items-center justify-center text-light-on-surface hover:bg-light-surface-container transition-colors">
-            <span class="material-symbols-outlined text-[16px]">rotate_right</span>
-          </button>
-          <div class="w-px h-3.5 bg-light-outline-variant"></div>
-          <button type="button" data-modal-3d-zoom="-0.35" aria-label="Zoom in" class="w-7 h-7 rounded-full flex items-center justify-center text-light-on-surface hover:bg-light-surface-container transition-colors">
-            <span class="material-symbols-outlined text-[16px]">add</span>
-          </button>
-          <button type="button" data-modal-3d-zoom="0.35" aria-label="Zoom out" class="w-7 h-7 rounded-full flex items-center justify-center text-light-on-surface hover:bg-light-surface-container transition-colors">
-            <span class="material-symbols-outlined text-[16px]">remove</span>
-          </button>
-          <button type="button" data-modal-3d-reset aria-label="Reset 3D view" class="px-2.5 h-7 rounded-full font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container transition-colors">
-            Reset
-          </button>
-        </div>
+        <!-- Dedicated Mobile-Friendly 3D Controls Dock (Zero overlap with canvas) -->
+        <div class="bg-light-surface border-t border-light-outline-variant p-2.5 sm:p-3 flex flex-col sm:flex-row items-center justify-between gap-2.5">
+          <!-- 3D Furniture Switcher -->
+          <div class="w-full sm:w-auto grid grid-cols-3 sm:inline-flex items-center gap-1 rounded-full bg-light-surface-container-low border border-light-outline-variant p-1">
+            <button type="button" data-modal-3d-model="bench" class="rounded-full px-2.5 sm:px-3 py-1.5 font-label text-[11px] sm:text-label-md bg-light-primary text-light-on-primary transition-colors duration-state-change ease-state-change whitespace-nowrap text-center">
+              Teak Bench
+            </button>
+            <button type="button" data-modal-3d-model="chair" class="rounded-full px-2.5 sm:px-3 py-1.5 font-label text-[11px] sm:text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change whitespace-nowrap text-center">
+              Oak Chair
+            </button>
+            <button type="button" data-modal-3d-model="island" class="rounded-full px-2.5 sm:px-3 py-1.5 font-label text-[11px] sm:text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change whitespace-nowrap text-center">
+              Island
+            </button>
+          </div>
 
-        <!-- Bottom-center 3D Furniture Switcher -->
-        <div class="absolute bottom-3 left-1/2 -translate-x-1/2 z-10 inline-flex items-center gap-1 rounded-full bg-light-surface border border-light-outline-variant p-1">
-          <button type="button" data-modal-3d-model="bench" class="rounded-full px-3 py-1 font-label text-label-md bg-light-primary text-light-on-primary transition-colors duration-state-change ease-state-change whitespace-nowrap">
-            Teak Bench
-          </button>
-          <button type="button" data-modal-3d-model="chair" class="rounded-full px-3 py-1 font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change whitespace-nowrap">
-            Oak Chair
-          </button>
-          <button type="button" data-modal-3d-model="island" class="rounded-full px-3 py-1 font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change whitespace-nowrap">
-            Travertine Island
-          </button>
+          <!-- Orbit / Zoom / Reset Controls -->
+          <div class="inline-flex items-center gap-1 rounded-full bg-light-surface-container-low border border-light-outline-variant p-1">
+            <button type="button" data-modal-3d-pan="-1" aria-label="Rotate left" class="w-8 h-8 rounded-full flex items-center justify-center text-light-on-surface hover:bg-light-surface-container transition-colors">
+              <span class="material-symbols-outlined text-[18px]">rotate_left</span>
+            </button>
+            <button type="button" data-modal-3d-pan="1" aria-label="Rotate right" class="w-8 h-8 rounded-full flex items-center justify-center text-light-on-surface hover:bg-light-surface-container transition-colors">
+              <span class="material-symbols-outlined text-[18px]">rotate_right</span>
+            </button>
+            <div class="w-px h-4 bg-light-outline-variant"></div>
+            <button type="button" data-modal-3d-zoom="-0.35" aria-label="Zoom in" class="w-8 h-8 rounded-full flex items-center justify-center text-light-on-surface hover:bg-light-surface-container transition-colors">
+              <span class="material-symbols-outlined text-[18px]">add</span>
+            </button>
+            <button type="button" data-modal-3d-zoom="0.35" aria-label="Zoom out" class="w-8 h-8 rounded-full flex items-center justify-center text-light-on-surface hover:bg-light-surface-container transition-colors">
+              <span class="material-symbols-outlined text-[18px]">remove</span>
+            </button>
+            <button type="button" data-modal-3d-reset aria-label="Reset 3D view" class="px-2.5 h-8 rounded-full font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container transition-colors">
+              Reset
+            </button>
+          </div>
         </div>
       </div>
 
       <div class="flex flex-col gap-1">
-        <p id="tour-modal-desc" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+        <p id="tour-modal-desc" data-design-text-token="body-md" class="font-body text-body-sm sm:text-body-md text-light-on-surface-variant">
           Interactive spatial walkthrough description.
         </p>
         <p id="modal-3d-meta" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
@@ -526,14 +556,14 @@
         </p>
       </div>
 
-      <div class="flex flex-wrap items-center justify-end gap-3 pt-4 border-t border-light-outline-variant">
-        <button type="button" data-close-tour-modal class="rounded-full border border-light-outline-variant px-5 py-2 font-label text-label-md text-light-on-surface hover:border-light-on-surface">
+      <div class="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2.5 sm:gap-3 pt-3 sm:pt-4 border-t border-light-outline-variant">
+        <button type="button" data-close-tour-modal class="w-full sm:w-auto rounded-full border border-light-outline-variant px-5 py-2.5 sm:py-2 font-label text-label-md text-light-on-surface hover:border-light-on-surface text-center">
           Close
         </button>
-        <a id="tour-modal-detail-link" href="detail.html?view=3d&amp;model=bench" class="rounded-full border border-light-on-surface px-5 py-2 font-label text-label-md text-light-on-surface hover:bg-light-on-surface hover:text-light-surface transition-colors duration-state-change ease-state-change">
+        <a id="tour-modal-detail-link" href="detail.html?view=3d&amp;model=bench" class="w-full sm:w-auto rounded-full border border-light-on-surface px-5 py-2.5 sm:py-2 font-label text-label-md text-light-on-surface hover:bg-light-on-surface hover:text-light-surface transition-colors duration-state-change ease-state-change text-center">
           Open Full 3D Detail
         </a>
-        <button type="button" data-close-tour-modal data-scroll-to="estimator" class="rounded-full bg-light-primary text-light-on-primary px-6 py-2 font-label text-label-md hover:bg-light-primary-container">
+        <button type="button" data-close-tour-modal data-scroll-to="estimator" class="w-full sm:w-auto rounded-full bg-light-primary text-light-on-primary px-6 py-2.5 sm:py-2 font-label text-label-md hover:bg-light-primary-container text-center">
           Book Private Visit
         </button>
       </div>

@@ -5,3 +5,7 @@
 #compare-divider {
   left: 50%;
 }
+
+#compare-range {
+  touch-action: pan-y;
+}

@@ -835,6 +835,7 @@
 
     this.renderer.domElement.className = 'viewer3d-canvas';
     this.renderer.domElement.setAttribute('aria-label', 'Interactive 360 degree 3D architectural model canvas');
+    this.container.classList.add('viewer3d-stage');
     this.container.innerHTML = '';
     this.container.appendChild(this.renderer.domElement);
 
@@ -842,11 +843,14 @@
     const hemiLight = new THREE.HemisphereLight(0xFAF8F5, 0xD8D0C3, 0.92);
     this.scene.add(hemiLight);
 
+    const isMobileViewport = (global.innerWidth || 1024) < 768;
+    const shadowSize = isMobileViewport ? 1024 : 2048;
+
     const keyLight = new THREE.DirectionalLight(0xFFF6EA, 1.15);
     keyLight.position.set(3.8, 5.4, 3.6);
     keyLight.castShadow = true;
-    keyLight.shadow.mapSize.width = 2048;
-    keyLight.shadow.mapSize.height = 2048;
+    keyLight.shadow.mapSize.width = shadowSize;
+    keyLight.shadow.mapSize.height = shadowSize;
     keyLight.shadow.camera.near = 0.5;
     keyLight.shadow.camera.far = 16;
     const d = 2.6;
@@ -886,73 +890,139 @@
     this.spherical = { radius: 2.95, theta: 0.68, phi: 1.12 };
     this.desiredSpherical = { radius: 2.95, theta: 0.68, phi: 1.12 };
 
-    this.isDragging = false;
-    this.lastPointer = { x: 0, y: 0 };
-    this.activePointers = new Map();
+    this.isMouseDragging = false;
+    this.isTouchDragging = false;
+    this.lastMouse = { x: 0, y: 0 };
+    this.lastTouch = { x: 0, y: 0 };
     this.lastPinchDistance = null;
+    this.lastTouchEndTime = 0;
     this.userInteracted = false;
+  };
+
+  Atelier3DViewer.prototype._getResponsiveRadius = function (baseRadius) {
+    const w = Math.max(this.container ? this.container.clientWidth : 800, 1);
+    const h = Math.max(this.container ? this.container.clientHeight : 500, 1);
+    const aspect = w / h;
+    // Pull camera back gently on narrow/portrait mobile screens so wide models never clip
+    if (aspect < 1.15) {
+      const scale = Math.min(1.55, 1.15 / Math.max(aspect, 0.65));
+      return Number((baseRadius * scale).toFixed(2));
+    }
+    return baseRadius;
+  };
+
+  Atelier3DViewer.prototype._getTouchDistance = function (touches) {
+    if (!touches || touches.length < 2) return 0;
+    const dx = touches[0].clientX - touches[1].clientX;
+    const dy = touches[0].clientY - touches[1].clientY;
+    return Math.sqrt(dx * dx + dy * dy);
   };
 
   Atelier3DViewer.prototype._bindEvents = function () {
     const dom = this.renderer.domElement;
     const self = this;
 
-    this._onPointerDown = function (e) {
-      self.activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-      if (dom.setPointerCapture) {
-        try {
-          dom.setPointerCapture(e.pointerId);
-        } catch (_) {}
-      }
+    // --- 1. Dedicated Mobile Touch Events (passive: false prevents page scroll hijack) ---
+    this._onTouchStart = function (e) {
+      if (!e.touches || e.touches.length === 0) return;
+      e.preventDefault();
+      self.userInteracted = true;
 
-      if (self.activePointers.size === 1) {
-        self.isDragging = true;
-        self.userInteracted = true;
-        self.lastPointer = { x: e.clientX, y: e.clientY };
+      if (e.touches.length === 1) {
+        self.isTouchDragging = true;
+        self.lastPinchDistance = null;
+        self.lastTouch = {
+          x: e.touches[0].clientX,
+          y: e.touches[0].clientY
+        };
         dom.classList.add('is-dragging');
-      } else if (self.activePointers.size === 2) {
-        self.isDragging = false;
-        self.lastPinchDistance = self._getPinchDistance();
+      } else if (e.touches.length >= 2) {
+        self.isTouchDragging = false;
+        self.lastPinchDistance = self._getTouchDistance(e.touches);
       }
     };
 
-    this._onPointerMove = function (e) {
-      if (!self.activePointers.has(e.pointerId)) return;
-      self.activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    this._onTouchMove = function (e) {
+      if (!e.touches || e.touches.length === 0) return;
+      e.preventDefault();
 
-      if (self.activePointers.size === 2) {
-        const dist = self._getPinchDistance();
+      if (e.touches.length >= 2) {
+        const dist = self._getTouchDistance(e.touches);
         if (self.lastPinchDistance !== null && dist > 0) {
-          const delta = (self.lastPinchDistance - dist) * 0.012;
+          const delta = (self.lastPinchDistance - dist) * 0.013;
           self.zoomBy(delta);
         }
         self.lastPinchDistance = dist;
         return;
       }
 
-      if (!self.isDragging) return;
-      const dx = e.clientX - self.lastPointer.x;
-      const dy = e.clientY - self.lastPointer.y;
-      self.lastPointer = { x: e.clientX, y: e.clientY };
+      if (!self.isTouchDragging) {
+        self.isTouchDragging = true;
+        self.lastTouch = {
+          x: e.touches[0].clientX,
+          y: e.touches[0].clientY
+        };
+        return;
+      }
 
-      const rotateSpeed = 0.0085;
-      self.desiredSpherical.theta -= dx * rotateSpeed;
-      // Full vertical freedom: from overhead top-down (0.08) to underneath (PI - 0.12)
+      const tx = e.touches[0].clientX;
+      const ty = e.touches[0].clientY;
+      const dx = tx - self.lastTouch.x;
+      const dy = ty - self.lastTouch.y;
+      self.lastTouch = { x: tx, y: ty };
+
+      const touchRotateSpeed = 0.0115;
+      self.desiredSpherical.theta -= dx * touchRotateSpeed;
       self.desiredSpherical.phi = Math.max(
         0.08,
-        Math.min(Math.PI - 0.12, self.desiredSpherical.phi - dy * rotateSpeed)
+        Math.min(Math.PI - 0.12, self.desiredSpherical.phi - dy * touchRotateSpeed)
       );
     };
 
-    this._onPointerUp = function (e) {
-      self.activePointers.delete(e.pointerId);
-      if (self.activePointers.size < 2) {
+    this._onTouchEnd = function (e) {
+      self.lastTouchEndTime = Date.now();
+      if (e.touches && e.touches.length === 1) {
+        self.isTouchDragging = true;
         self.lastPinchDistance = null;
+        self.lastTouch = {
+          x: e.touches[0].clientX,
+          y: e.touches[0].clientY
+        };
+        return;
       }
-      if (self.activePointers.size === 0) {
-        self.isDragging = false;
-        dom.classList.remove('is-dragging');
-      }
+      self.isTouchDragging = false;
+      self.lastPinchDistance = null;
+      dom.classList.remove('is-dragging');
+    };
+
+    // --- 2. Desktop Mouse Events ---
+    this._onMouseDown = function (e) {
+      if (e.button !== 0) return;
+      if (Date.now() - self.lastTouchEndTime < 700) return;
+      self.isMouseDragging = true;
+      self.userInteracted = true;
+      self.lastMouse = { x: e.clientX, y: e.clientY };
+      dom.classList.add('is-dragging');
+    };
+
+    this._onMouseMove = function (e) {
+      if (!self.isMouseDragging) return;
+      const dx = e.clientX - self.lastMouse.x;
+      const dy = e.clientY - self.lastMouse.y;
+      self.lastMouse = { x: e.clientX, y: e.clientY };
+
+      const mouseRotateSpeed = 0.0085;
+      self.desiredSpherical.theta -= dx * mouseRotateSpeed;
+      self.desiredSpherical.phi = Math.max(
+        0.08,
+        Math.min(Math.PI - 0.12, self.desiredSpherical.phi - dy * mouseRotateSpeed)
+      );
+    };
+
+    this._onMouseUp = function () {
+      if (!self.isMouseDragging) return;
+      self.isMouseDragging = false;
+      dom.classList.remove('is-dragging');
     };
 
     this._onWheel = function (e) {
@@ -966,10 +1036,17 @@
       self.resetView();
     };
 
-    dom.addEventListener('pointerdown', this._onPointerDown);
-    dom.addEventListener('pointermove', this._onPointerMove);
-    dom.addEventListener('pointerup', this._onPointerUp);
-    dom.addEventListener('pointercancel', this._onPointerUp);
+    dom.addEventListener('touchstart', this._onTouchStart, { passive: false });
+    dom.addEventListener('touchmove', this._onTouchMove, { passive: false });
+    dom.addEventListener('touchend', this._onTouchEnd, { passive: true });
+    dom.addEventListener('touchcancel', this._onTouchEnd, { passive: true });
+
+    dom.addEventListener('mousedown', this._onMouseDown);
+    if (global.addEventListener) {
+      global.addEventListener('mousemove', this._onMouseMove);
+      global.addEventListener('mouseup', this._onMouseUp);
+    }
+
     dom.addEventListener('wheel', this._onWheel, { passive: false });
     dom.addEventListener('dblclick', this._onDoubleClick);
 
@@ -978,20 +1055,12 @@
         self.resize();
       });
       this._resizeObserver.observe(this.container);
-    } else {
+    } else if (global.addEventListener) {
       this._onWindowResize = function () {
         self.resize();
       };
       global.addEventListener('resize', this._onWindowResize);
     }
-  };
-
-  Atelier3DViewer.prototype._getPinchDistance = function () {
-    const pts = Array.from(this.activePointers.values());
-    if (pts.length < 2) return 0;
-    const dx = pts[0].x - pts[1].x;
-    const dy = pts[0].y - pts[1].y;
-    return Math.sqrt(dx * dx + dy * dy);
   };
 
   Atelier3DViewer.prototype.setModel = function (modelId) {
@@ -1004,7 +1073,7 @@
     this.modelRoot.add(this.modelsCache[meta.id]);
 
     this.desiredTarget.set(meta.defaultTarget[0], meta.defaultTarget[1], meta.defaultTarget[2]);
-    this.desiredSpherical.radius = meta.defaultRadius;
+    this.desiredSpherical.radius = this._getResponsiveRadius(meta.defaultRadius);
     this.desiredSpherical.theta = meta.defaultTheta;
     this.desiredSpherical.phi = meta.defaultPhi;
 
@@ -1021,7 +1090,7 @@
   Atelier3DViewer.prototype.zoomBy = function (deltaRadius) {
     this.desiredSpherical.radius = Math.max(
       1.35,
-      Math.min(6.2, this.desiredSpherical.radius + deltaRadius)
+      Math.min(7.2, this.desiredSpherical.radius + deltaRadius)
     );
   };
 
@@ -1029,7 +1098,7 @@
     const meta = MODEL_CATALOG[this.currentModelId] || MODEL_CATALOG.bench;
     this.userInteracted = false;
     this.desiredTarget.set(meta.defaultTarget[0], meta.defaultTarget[1], meta.defaultTarget[2]);
-    this.desiredSpherical.radius = meta.defaultRadius;
+    this.desiredSpherical.radius = this._getResponsiveRadius(meta.defaultRadius);
     this.desiredSpherical.theta = meta.defaultTheta;
     this.desiredSpherical.phi = meta.defaultPhi;
   };
@@ -1060,12 +1129,12 @@
       self._animate();
     });
 
-    if (this.autoRotate && !this.isDragging && !this.userInteracted) {
+    if (this.autoRotate && !this.isMouseDragging && !this.isTouchDragging && !this.userInteracted) {
       this.desiredSpherical.theta += 0.0038;
     }
 
     // Smooth inertial damping
-    const damp = 0.11;
+    const damp = 0.14;
     this.spherical.radius += (this.desiredSpherical.radius - this.spherical.radius) * damp;
     this.spherical.theta += (this.desiredSpherical.theta - this.spherical.theta) * damp;
     this.spherical.phi += (this.desiredSpherical.phi - this.spherical.phi) * damp;
@@ -1098,14 +1167,21 @@
     this.isDisposed = true;
     if (this.rafId) global.cancelAnimationFrame(this.rafId);
     if (this._resizeObserver) this._resizeObserver.disconnect();
-    if (this._onWindowResize) global.removeEventListener('resize', this._onWindowResize);
+    if (this._onWindowResize && global.removeEventListener) {
+      global.removeEventListener('resize', this._onWindowResize);
+    }
+    if (global.removeEventListener) {
+      global.removeEventListener('mousemove', this._onMouseMove);
+      global.removeEventListener('mouseup', this._onMouseUp);
+    }
 
     if (this.renderer && this.renderer.domElement) {
       const dom = this.renderer.domElement;
-      dom.removeEventListener('pointerdown', this._onPointerDown);
-      dom.removeEventListener('pointermove', this._onPointerMove);
-      dom.removeEventListener('pointerup', this._onPointerUp);
-      dom.removeEventListener('pointercancel', this._onPointerUp);
+      dom.removeEventListener('touchstart', this._onTouchStart);
+      dom.removeEventListener('touchmove', this._onTouchMove);
+      dom.removeEventListener('touchend', this._onTouchEnd);
+      dom.removeEventListener('touchcancel', this._onTouchEnd);
+      dom.removeEventListener('mousedown', this._onMouseDown);
       dom.removeEventListener('wheel', this._onWheel);
       dom.removeEventListener('dblclick', this._onDoubleClick);
       this.renderer.dispose();

@@ -10,12 +10,12 @@
   <link rel="stylesheet" href="css/detail.css">
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary selection:text-light-on-primary">
-  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="min-h-screen flex flex-col">
 
     <!-- Minimalist Navbar (Shell Parity) -->
     <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
-      <div class="max-w-[1360px] mx-auto px-6 md:px-12 h-20 flex items-center justify-between gap-6">
-        <a href="index.html" class="font-headline text-headline-sm tracking-wide text-light-on-surface uppercase whitespace-nowrap">
+      <div class="max-w-[1360px] mx-auto px-4 sm:px-6 md:px-12 h-16 md:h-20 flex items-center justify-between gap-4">
+        <a href="index.html" class="font-headline text-[20px] sm:text-headline-sm tracking-wide text-light-on-surface uppercase whitespace-nowrap">
           <span data-design-text-token="headline-sm">Atelier Ruang</span>
         </a>
 
@@ -34,18 +34,37 @@
           </a>
         </nav>
 
-        <!-- COMPONENT: button-secondary -->
-        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" data-open-consult-modal class="inline-flex items-center justify-center rounded-full border border-light-on-surface bg-transparent text-light-on-surface px-6 py-2.5 transition-colors duration-state-change ease-state-change hover:bg-light-on-surface hover:text-light-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-on-surface whitespace-nowrap">
-          <span data-design-text-token="label-lg" class="font-label text-label-lg">Book Site Visit</span>
-        </button>
+        <div class="flex items-center gap-2.5">
+          <!-- COMPONENT: button-secondary -->
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" data-open-consult-modal class="hidden sm:inline-flex items-center justify-center rounded-full border border-light-on-surface bg-transparent text-light-on-surface px-5 md:px-6 py-2 md:py-2.5 transition-colors duration-state-change ease-state-change hover:bg-light-on-surface hover:text-light-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-on-surface whitespace-nowrap">
+            <span data-design-text-token="label-lg" class="font-label text-label-md md:text-label-lg">Book Site Visit</span>
+          </button>
+
+          <button id="mobile-menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface hover:border-light-on-surface transition-colors">
+            <span id="mobile-menu-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+        </div>
       </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <nav id="mobile-menu" aria-label="Mobile navigation" class="hidden md:hidden border-t border-light-outline-variant bg-light-surface px-4 py-4">
+        <div class="flex flex-col gap-1">
+          <a href="index.html#catalog" data-mobile-nav-link class="py-2.5 px-2 font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors">Interior</a>
+          <a href="index.html?tab=properties#catalog" data-mobile-nav-link class="py-2.5 px-2 font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors">Properties</a>
+          <a href="index.html#estimator" data-mobile-nav-link class="py-2.5 px-2 font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors">Calculator</a>
+          <a href="index.html#transformation" data-mobile-nav-link class="py-2.5 px-2 font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors">Process</a>
+          <button type="button" data-open-consult-modal data-mobile-nav-link class="mt-3 w-full inline-flex items-center justify-center rounded-full border border-light-on-surface bg-transparent text-light-on-surface px-5 py-2.5 font-label text-label-lg hover:bg-light-on-surface hover:text-light-surface transition-colors">
+            Book Site Visit
+          </button>
+        </div>
+      </nav>
     </header>
 
     <main class="flex-1">
-      <div class="max-w-[1360px] mx-auto px-6 md:px-12 pt-8 pb-20">
+      <div class="max-w-[1360px] mx-auto px-4 sm:px-6 md:px-12 pt-5 md:pt-8 pb-16 md:pb-20">
 
         <!-- Contextual Breadcrumb -->
-        <div class="flex items-center justify-between gap-4 pb-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 md:pb-6">
           <a id="back-to-catalog" href="index.html#catalog" class="inline-flex items-center gap-2 font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
             <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
             <span data-design-text-token="label-md">Back to Curated Catalog</span>
@@ -55,18 +74,18 @@
           </span>
         </div>
 
-        <!-- Top Media Stage (70% viewport height) -->
-        <section aria-label="Interactive 3D architectural stage" class="relative w-full min-h-[480px] lg:h-[716px] rounded-lg border border-light-outline-variant bg-light-surface-container overflow-hidden mb-14" data-stitch-vh="lg:h-[716px]===lg:h-[70vh]">
+        <!-- Top Media Stage (Mobile: clean canvas + docked controls below | Desktop: full-bleed floating overlays) -->
+        <section aria-label="Interactive 3D architectural stage" class="relative w-full rounded-lg border border-light-outline-variant bg-light-surface-container overflow-hidden mb-10 md:mb-14 flex flex-col">
 
-          <!-- Stage Image Viewport -->
-          <div id="stage-viewport" class="relative w-full h-full min-h-[480px] overflow-hidden">
+          <!-- Stage Viewport -->
+          <div id="stage-viewport" class="relative w-full h-[340px] sm:h-[440px] md:h-[580px] lg:h-[680px] overflow-hidden">
             <img id="stage-main-image" src="images/detail-kitchen-main.jpg" alt="3D architectural render of Kebayoran Residence Warm Oak Kitchen with honed travertine island" class="w-full h-full object-cover transition-transform duration-surface-enter ease-surface-enter">
 
             <!-- Interactive 3D WebGL Model Canvas (Visible in 3D Object / AR mode) -->
-            <div id="stage-3d-viewer" class="hidden absolute inset-0 z-10 w-full h-full"></div>
+            <div id="stage-3d-viewer" class="viewer3d-stage hidden absolute inset-0 z-10 w-full h-full"></div>
 
             <!-- Subtle 3D Orbit Controls (Top Right, solid alabaster) -->
-            <div id="orbit-controls" class="absolute top-5 right-5 z-20 flex items-center gap-1 rounded-full bg-light-surface border border-light-outline-variant p-1">
+            <div id="orbit-controls" class="absolute top-3 right-3 md:top-5 md:right-5 z-20 flex items-center gap-0.5 sm:gap-1 rounded-full bg-light-surface border border-light-outline-variant p-1">
               <button type="button" data-stage-pan="-18" aria-label="Orbit left" class="w-8 h-8 rounded-full flex items-center justify-center text-light-on-surface hover:bg-light-surface-container transition-colors">
                 <span class="material-symbols-outlined text-[18px]">rotate_left</span>
               </button>
@@ -80,7 +99,7 @@
               <button type="button" data-stage-zoom="-0.12" aria-label="Zoom out" class="w-8 h-8 rounded-full flex items-center justify-center text-light-on-surface hover:bg-light-surface-container transition-colors">
                 <span class="material-symbols-outlined text-[18px]">remove</span>
               </button>
-              <button type="button" data-stage-reset aria-label="Reset 3D view" class="px-3 h-8 rounded-full font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container transition-colors">
+              <button type="button" data-stage-reset aria-label="Reset 3D view" class="px-2.5 sm:px-3 h-8 rounded-full font-label text-label-sm sm:text-label-md text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container transition-colors">
                 Reset
               </button>
             </div>
@@ -102,59 +121,63 @@
                 <span class="w-2.5 h-2.5 rounded-full bg-light-primary"></span>
               </button>
             </div>
+          </div>
 
-            <!-- Active Hotspot Callout (Top Left, solid alabaster, 1px border) -->
-            <div id="hotspot-callout" class="absolute top-5 left-5 z-20 max-w-xs rounded-sm bg-light-surface border border-light-outline-variant p-4 flex flex-col gap-1">
+          <!-- Responsive Stage Controls Dock (Mobile: stacked cleanly below canvas | Desktop: dissolves via md:contents into floating overlays) -->
+          <div class="bg-light-surface border-t border-light-outline-variant p-3.5 sm:p-4 flex flex-col gap-3 md:contents">
+
+            <!-- Active Hotspot Callout (Tour mode) -->
+            <div id="hotspot-callout" class="flex flex-col gap-1 md:absolute md:top-5 md:left-5 md:z-20 md:max-w-xs md:rounded-sm md:bg-light-surface md:border md:border-light-outline-variant md:p-4">
               <span id="hotspot-tag" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-primary">Material Pin · Island</span>
               <p id="hotspot-title" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Honed Roman Travertine</p>
               <p id="hotspot-desc" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Unfilled 30mm monolithic slab with mitered waterfall edge.</p>
             </div>
 
-            <!-- Photo Thumbnail Strip (Visible only in Photos mode) -->
-            <div id="photos-strip" class="hidden absolute bottom-24 left-1/2 -translate-x-1/2 z-20 items-center gap-2 rounded-sm bg-light-surface border border-light-outline-variant p-1.5">
-              <button type="button" data-photo-thumb class="w-16 h-11 overflow-hidden rounded-sm border border-light-on-surface">
+            <!-- AR / 3D Object Info Card (3D Object mode) -->
+            <div id="ar-info-card" class="hidden flex-col gap-1 md:absolute md:top-5 md:left-5 md:z-20 md:max-w-xs md:rounded-sm md:bg-light-surface md:border md:border-light-outline-variant md:p-4 md:pointer-events-none">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-primary">Interactive 3D Object · Geser 360°</span>
+              <p id="ar-model-name" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Teak &amp; Linen Lounge Bench</p>
+              <p id="ar-model-meta" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Solid Indonesian Teak · Bouclé Linen · 180 × 62 × 46 cm</p>
+              <span id="ar-angle-readout" data-design-text-token="mono-md" class="font-mono text-[11px] text-light-on-surface-variant pt-0.5 tabular-nums">AZ 39° · EL +26° · Pinch / Scroll to zoom</span>
+            </div>
+
+            <!-- Photo Thumbnail Strip (Photos mode) -->
+            <div id="photos-strip" class="hidden items-center justify-center gap-2 rounded-sm bg-light-surface-container-low md:bg-light-surface border border-light-outline-variant p-1.5 md:absolute md:bottom-24 md:left-1/2 md:-translate-x-1/2 md:z-20">
+              <button type="button" data-photo-thumb class="w-20 h-12 md:w-16 md:h-11 overflow-hidden rounded-sm border border-light-on-surface">
                 <img id="thumb-img-0" src="images/detail-kitchen-main.jpg" alt="Kitchen overview" class="w-full h-full object-cover">
               </button>
-              <button type="button" data-photo-thumb class="w-16 h-11 overflow-hidden rounded-sm border border-light-outline-variant hover:border-light-on-surface">
+              <button type="button" data-photo-thumb class="w-20 h-12 md:w-16 md:h-11 overflow-hidden rounded-sm border border-light-outline-variant hover:border-light-on-surface">
                 <img id="thumb-img-1" src="images/detail-kitchen-pantry.jpg" alt="Pantry and courtyard view" class="w-full h-full object-cover">
               </button>
-              <button type="button" data-photo-thumb class="w-16 h-11 overflow-hidden rounded-sm border border-light-outline-variant hover:border-light-on-surface">
+              <button type="button" data-photo-thumb class="w-20 h-12 md:w-16 md:h-11 overflow-hidden rounded-sm border border-light-outline-variant hover:border-light-on-surface">
                 <img id="thumb-img-2" src="images/detail-kitchen-joinery.jpg" alt="Fluted oak joinery detail" class="w-full h-full object-cover">
               </button>
             </div>
 
-            <!-- AR / 3D Object Info Card (Top Left, visible only in 3D Object mode) -->
-            <div id="ar-info-card" class="hidden absolute top-5 left-5 z-20 max-w-xs rounded-sm bg-light-surface border border-light-outline-variant p-4 flex-col gap-1 pointer-events-none">
-              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-primary">Interactive 3D Object · Drag 360°</span>
-              <p id="ar-model-name" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Teak &amp; Linen Lounge Bench</p>
-              <p id="ar-model-meta" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Solid Indonesian Teak · Bouclé Linen · 180 × 62 × 46 cm</p>
-              <span id="ar-angle-readout" data-design-text-token="mono-md" class="font-mono text-[11px] text-light-on-surface-variant pt-1 tabular-nums">AZ 39° · EL +26° · Scroll to zoom</span>
-            </div>
-
-            <!-- AR / 3D Object Model Switcher (Visible only in 3D Object mode) -->
-            <div id="ar-banner" class="hidden absolute bottom-24 left-1/2 -translate-x-1/2 z-20 items-center gap-1.5 rounded-full bg-light-surface border border-light-outline-variant p-1.5">
-              <span class="material-symbols-outlined text-[18px] text-light-primary pl-2" aria-hidden="true">view_in_ar</span>
-              <button type="button" data-3d-model="bench" class="model-3d-btn rounded-full px-3.5 py-1.5 font-label text-label-md bg-light-primary text-light-on-primary transition-colors duration-state-change ease-state-change whitespace-nowrap">
+            <!-- AR / 3D Object Model Switcher (3D Object mode) -->
+            <div id="ar-banner" class="hidden w-full md:w-auto items-center justify-between md:justify-center gap-1 rounded-full bg-light-surface-container-low md:bg-light-surface border border-light-outline-variant p-1.5 md:absolute md:bottom-24 md:left-1/2 md:-translate-x-1/2 md:z-20">
+              <span class="hidden md:inline-block material-symbols-outlined text-[18px] text-light-primary pl-2" aria-hidden="true">view_in_ar</span>
+              <button type="button" data-3d-model="bench" class="model-3d-btn flex-1 md:flex-none rounded-full px-2.5 sm:px-3.5 py-1.5 font-label text-[11px] sm:text-label-md bg-light-primary text-light-on-primary transition-colors duration-state-change ease-state-change whitespace-nowrap text-center">
                 Teak Bench
               </button>
-              <button type="button" data-3d-model="chair" class="model-3d-btn rounded-full px-3.5 py-1.5 font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change whitespace-nowrap">
+              <button type="button" data-3d-model="chair" class="model-3d-btn flex-1 md:flex-none rounded-full px-2.5 sm:px-3.5 py-1.5 font-label text-[11px] sm:text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change whitespace-nowrap text-center">
                 Oak Chair
               </button>
-              <button type="button" data-3d-model="island" class="model-3d-btn rounded-full px-3.5 py-1.5 font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change whitespace-nowrap">
+              <button type="button" data-3d-model="island" class="model-3d-btn flex-1 md:flex-none rounded-full px-2.5 sm:px-3.5 py-1.5 font-label text-[11px] sm:text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change whitespace-nowrap text-center">
                 Travertine Island
               </button>
             </div>
 
-            <!-- Bottom Center Floating Tactile Switcher Bar -->
-            <div role="tablist" aria-label="Media view mode" class="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 inline-flex items-center gap-1 rounded-full bg-light-surface border border-light-outline-variant p-1.5">
-              <button role="tab" id="mode-photos" aria-selected="false" data-stage-mode="photos" class="stage-mode-btn rounded-full px-4 py-2 font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change whitespace-nowrap">
+            <!-- Tactile Mode Switcher Bar -->
+            <div role="tablist" aria-label="Media view mode" class="w-full md:w-auto grid grid-cols-3 md:inline-flex items-center gap-1 rounded-full bg-light-surface-container-low md:bg-light-surface border border-light-outline-variant p-1.5 md:absolute md:bottom-6 md:left-1/2 md:-translate-x-1/2 md:z-20">
+              <button role="tab" id="mode-photos" aria-selected="false" data-stage-mode="photos" class="stage-mode-btn rounded-full px-2 sm:px-4 py-2 font-label text-[11px] sm:text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change whitespace-nowrap text-center">
                 Photos
               </button>
-              <button role="tab" id="mode-tour" aria-selected="true" data-stage-mode="tour" class="stage-mode-btn rounded-full px-4 py-2 font-label text-label-md bg-light-on-surface text-light-surface transition-colors duration-state-change ease-state-change whitespace-nowrap">
-                360° Virtual Tour
+              <button role="tab" id="mode-tour" aria-selected="true" data-stage-mode="tour" class="stage-mode-btn rounded-full px-2 sm:px-4 py-2 font-label text-[11px] sm:text-label-md bg-light-on-surface text-light-surface transition-colors duration-state-change ease-state-change whitespace-nowrap text-center">
+                360° Tour
               </button>
-              <button role="tab" id="mode-ar" aria-selected="false" data-stage-mode="ar" class="stage-mode-btn rounded-full px-4 py-2 font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change whitespace-nowrap">
-                3D Object / AR View
+              <button role="tab" id="mode-ar" aria-selected="false" data-stage-mode="ar" class="stage-mode-btn rounded-full px-2 sm:px-4 py-2 font-label text-[11px] sm:text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change whitespace-nowrap text-center">
+                3D Object
               </button>
             </div>
 
@@ -162,10 +185,10 @@
         </section>
 
         <!-- Two-Column Content Below (65% Left / 35% Right) -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
 
           <!-- Left Column (65% width -> 8 cols) -->
-          <div class="lg:col-span-8 flex flex-col gap-14">
+          <div class="lg:col-span-8 flex flex-col gap-10 md:gap-14">
 
             <!-- Title & Architectural Narrative -->
             <section class="flex flex-col gap-5 pb-10 border-b border-light-outline-variant">
@@ -217,7 +240,7 @@
                 <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant">SCALE 1:50 · NORTH ↑</span>
               </div>
 
-              <div class="relative rounded-sm border border-light-outline-variant bg-light-surface-bright p-6 md:p-8">
+              <div class="relative rounded-sm border border-light-outline-variant bg-light-surface-bright p-4 sm:p-6 md:p-8">
                 <div class="relative w-full aspect-[16/10] border border-light-outline-variant bg-light-surface">
                   <!-- Crisp Architectural SVG Blueprint -->
                   <svg viewBox="0 0 800 500" class="w-full h-full" aria-label="2D architectural floor plan of Kebayoran Residence kitchen">
@@ -253,13 +276,13 @@
                   </svg>
 
                   <!-- Clickable Blueprint Hotspots -->
-                  <button type="button" data-bp-btn="0" class="bp-pin absolute -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-light-primary text-light-on-primary font-mono text-mono-md flex items-center justify-center border border-light-surface transition-transform hover:scale-110" aria-label="Zone A: Travertine Island">A</button>
+                  <button type="button" data-bp-btn="0" class="bp-pin absolute -translate-x-1/2 -translate-y-1/2 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-light-primary text-light-on-primary font-mono text-[12px] sm:text-mono-md flex items-center justify-center border border-light-surface transition-transform hover:scale-110" aria-label="Zone A: Travertine Island">A</button>
 
-                  <button type="button" data-bp-btn="1" class="bp-pin absolute -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-light-surface text-light-on-surface font-mono text-mono-md flex items-center justify-center border border-light-on-surface transition-transform hover:scale-110" aria-label="Zone B: Oak Tall Cabinetry">B</button>
+                  <button type="button" data-bp-btn="1" class="bp-pin absolute -translate-x-1/2 -translate-y-1/2 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-light-surface text-light-on-surface font-mono text-[12px] sm:text-mono-md flex items-center justify-center border border-light-on-surface transition-transform hover:scale-110" aria-label="Zone B: Oak Tall Cabinetry">B</button>
 
-                  <button type="button" data-bp-btn="2" class="bp-pin absolute -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-light-surface text-light-on-surface font-mono text-mono-md flex items-center justify-center border border-light-on-surface transition-transform hover:scale-110" aria-label="Zone C: Dry Pantry">C</button>
+                  <button type="button" data-bp-btn="2" class="bp-pin absolute -translate-x-1/2 -translate-y-1/2 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-light-surface text-light-on-surface font-mono text-[12px] sm:text-mono-md flex items-center justify-center border border-light-on-surface transition-transform hover:scale-110" aria-label="Zone C: Dry Pantry">C</button>
 
-                  <button type="button" data-bp-btn="3" class="bp-pin absolute -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-light-surface text-light-on-surface font-mono text-mono-md flex items-center justify-center border border-light-on-surface transition-transform hover:scale-110" aria-label="Zone D: Courtyard Threshold">D</button>
+                  <button type="button" data-bp-btn="3" class="bp-pin absolute -translate-x-1/2 -translate-y-1/2 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-light-surface text-light-on-surface font-mono text-[12px] sm:text-mono-md flex items-center justify-center border border-light-on-surface transition-transform hover:scale-110" aria-label="Zone D: Courtyard Threshold">D</button>
                 </div>
 
                 <!-- Selected Zone Detail Bar -->
@@ -278,7 +301,7 @@
 
           <!-- Right Column (35% width -> 4 cols, Sticky Summary Card, no drop shadow) -->
           <aside class="lg:col-span-4 lg:sticky lg:top-28">
-            <div class="rounded-sm border border-light-outline-variant bg-light-surface-bright p-8 flex flex-col gap-7">
+            <div class="rounded-sm border border-light-outline-variant bg-light-surface-bright p-5 sm:p-8 flex flex-col gap-6 sm:gap-7">
               <div class="flex flex-col gap-2 pb-6 border-b border-light-outline-variant">
                 <span id="price-label" data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-on-surface-variant">Estimated Package Price</span>
                 <div id="project-price" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface tabular-nums">
@@ -329,7 +352,7 @@
 
     <!-- Editorial Footer (Shell Parity) -->
     <footer class="bg-light-surface border-t border-light-outline-variant">
-      <div class="max-w-[1360px] mx-auto px-6 md:px-12 py-16 md:py-20 flex flex-col gap-12">
+      <div class="max-w-[1360px] mx-auto px-4 sm:px-6 md:px-12 py-12 md:py-20 flex flex-col gap-10 md:gap-12">
         <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-light-outline-variant items-start">
           <div class="md:col-span-6 flex flex-col gap-4">
             <span data-design-text-token="headline-lg" class="font-display text-headline-lg-mobile md:text-headline-lg tracking-wide text-light-on-surface uppercase">
@@ -376,8 +399,8 @@
   </div>
 
   <!-- WhatsApp Consultation Modal (Solid Alabaster, 1px border) -->
-  <div id="consult-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-light-on-surface/50 p-6" role="dialog" aria-modal="true" aria-labelledby="consult-modal-title">
-    <div class="bg-light-surface border border-light-outline-variant rounded-sm max-w-md w-full p-8 flex flex-col gap-6">
+  <div id="consult-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-light-on-surface/50 p-4 sm:p-6 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="consult-modal-title">
+    <div class="bg-light-surface border border-light-outline-variant rounded-sm max-w-md w-full max-h-[90dvh] overflow-y-auto p-6 sm:p-8 flex flex-col gap-6 my-auto">
       <div class="flex items-start justify-between gap-4">
         <div class="flex flex-col gap-1">
           <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-primary">Direct Architect Consultation</span>
