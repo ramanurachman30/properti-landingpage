@@ -46,6 +46,9 @@
       if (panel) {
         if (isSelected) {
           panel.removeAttribute('hidden');
+          if (window.AtelierScrollAnim) {
+            window.AtelierScrollAnim.replayWithin(panel);
+          }
         } else {
           panel.setAttribute('hidden', '');
         }
@@ -102,7 +105,7 @@
     }
   };
 
-  function updateEstimator() {
+  function updateEstimator(fromUserInput) {
     if (!areaSlider || !tierSlider) return;
     const sqm = Number(areaSlider.value);
     const tier = tiers[Number(tierSlider.value)];
@@ -112,6 +115,12 @@
 
     // Indicative KPR 10-year @ 7.5% p.a. (~0.01187 factor per month)
     const monthlyMillions = totalMillions * 0.01187;
+
+    if (fromUserInput && window.AtelierScrollAnim) {
+      [areaValue, designFee, buildFee, totalEstimate, kprMonthly].forEach(function (el) {
+        window.AtelierScrollAnim.lockCounter(el);
+      });
+    }
 
     areaValue.textContent = sqm + ' m\u00B2';
     tierValue.textContent = tier.name;
@@ -123,9 +132,13 @@
   }
 
   if (areaSlider && tierSlider) {
-    areaSlider.addEventListener('input', updateEstimator);
-    tierSlider.addEventListener('input', updateEstimator);
-    updateEstimator();
+    areaSlider.addEventListener('input', function () {
+      updateEstimator(true);
+    });
+    tierSlider.addEventListener('input', function () {
+      updateEstimator(true);
+    });
+    updateEstimator(false);
   }
 
   // 3. Before & After Comparison Slider

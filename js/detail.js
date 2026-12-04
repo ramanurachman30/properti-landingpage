@@ -206,6 +206,17 @@
     setText('price-label', project.priceLabel);
     setText('project-price', project.priceText);
     setText('project-price-note', project.priceNote);
+
+    const priceEl = document.getElementById('project-price');
+    if (priceEl && window.AtelierScrollAnim) {
+      const isBillion = project.priceMillions >= 1000;
+      const numericTarget = isBillion ? Number((project.priceMillions / 1000).toFixed(1)) : project.priceMillions;
+      window.AtelierScrollAnim.setCounterTarget(priceEl, numericTarget, {
+        prefix: 'IDR ',
+        suffix: isBillion ? 'B' : 'M',
+        decimals: 1
+      });
+    }
     setText('consult-modal-title', project.shortTitle);
     setText(
       'consult-modal-desc',
@@ -515,7 +526,19 @@
     document.getElementById('bp-zone-tag').textContent = zone.tag;
     document.getElementById('bp-zone-title').textContent = zone.title;
     document.getElementById('bp-zone-desc').textContent = zone.desc;
-    document.getElementById('bp-zone-dim').textContent = zone.dim;
+    const bpDimEl = document.getElementById('bp-zone-dim');
+    if (bpDimEl) {
+      bpDimEl.textContent = zone.dim;
+      const parsedDim = parseFloat(zone.dim);
+      if (window.AtelierScrollAnim && Number.isFinite(parsedDim)) {
+        window.AtelierScrollAnim.setCounterTarget(bpDimEl, parsedDim, {
+          prefix: '',
+          suffix: ' m\u00B2 Zone',
+          decimals: 1,
+          animateNow: true
+        });
+      }
+    }
 
     document.querySelectorAll('.bp-pin').forEach(function (btn, i) {
       const active = i === idx;
@@ -540,7 +563,7 @@
   const kprValue = document.getElementById('mini-kpr-value');
   const packageMillions = activeProject.priceMillions;
 
-  function updateMiniKPR() {
+  function updateMiniKPR(fromUserInput) {
     if (!tenorSlider || !tenorLabel || !kprValue) return;
     const years = Number(tenorSlider.value);
     const monthlyRate = 0.075 / 12;
@@ -550,11 +573,25 @@
 
     tenorLabel.textContent = years + ' Years';
     kprValue.textContent = 'IDR ' + monthly.toFixed(1) + 'M / mo';
+
+    if (window.AtelierScrollAnim) {
+      if (fromUserInput) {
+        window.AtelierScrollAnim.lockCounter(kprValue);
+      } else {
+        window.AtelierScrollAnim.setCounterTarget(kprValue, Number(monthly.toFixed(1)), {
+          prefix: 'IDR ',
+          suffix: 'M / mo',
+          decimals: 1
+        });
+      }
+    }
   }
 
   if (tenorSlider) {
-    tenorSlider.addEventListener('input', updateMiniKPR);
-    updateMiniKPR();
+    tenorSlider.addEventListener('input', function () {
+      updateMiniKPR(true);
+    });
+    updateMiniKPR(false);
   }
 
   // 5. WhatsApp Consult Modal

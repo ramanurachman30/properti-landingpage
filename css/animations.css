@@ -1,0 +1,136 @@
+/* ==========================================================================
+   Atelier Ruang — Editorial Scroll Animations
+   Architectural easing, staggered reveals, image curtains, SVG line-draw
+   ========================================================================== */
+
+:root {
+  --anim-ease-arch: cubic-bezier(0.22, 1, 0.36, 1);
+  --anim-duration: 750ms;
+}
+
+/* Top Reading Progress Hairline */
+.scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: #884630;
+  transform-origin: left center;
+  transform: scaleX(0);
+  z-index: 60;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* Progressive enhancement: only hide elements when JS scroll animation is active */
+.js-scroll-anim [data-animate] {
+  opacity: 0;
+  will-change: transform, opacity, clip-path;
+  transition-property: opacity, transform, clip-path;
+  transition-duration: var(--anim-duration);
+  transition-timing-function: var(--anim-ease-arch);
+}
+
+/* 1. Editorial Fade Up (headings, labels, paragraphs, buttons) */
+.js-scroll-anim [data-animate="fade-up"] {
+  transform: translate3d(0, 26px, 0);
+}
+
+/* 2. Soft Fade (subtle panels, metadata, footers) */
+.js-scroll-anim [data-animate="fade"] {
+  transform: none;
+}
+
+/* 3. Horizontal Blueprint Slide (spec rows, breakdown items) */
+.js-scroll-anim [data-animate="slide-left"] {
+  transform: translate3d(-20px, 0, 0);
+}
+
+.js-scroll-anim [data-animate="slide-right"] {
+  transform: translate3d(20px, 0, 0);
+}
+
+/* 4. Architectural Scale Up (cards, modal-like surface blocks, sidebar) */
+.js-scroll-anim [data-animate="scale-up"] {
+  transform: translate3d(0, 20px, 0) scale(0.96);
+}
+
+/* 5. Editorial Curtain Image Reveal (hero photo, catalog cards, comparison stage) */
+.js-scroll-anim [data-animate="image-reveal"] {
+  clip-path: inset(8% 0 0 0);
+  transform: translate3d(0, 18px, 0) scale(1.03);
+  transition-duration: 900ms;
+}
+
+.js-scroll-anim [data-animate="image-reveal"] img {
+  transition: transform 1100ms var(--anim-ease-arch);
+}
+
+.js-scroll-anim [data-animate="image-reveal"]:not(.is-visible) img {
+  transform: scale(1.07);
+}
+
+/* 6. Pin Pop (blueprint pins A/B/C/D and hotspot dots) */
+.js-scroll-anim [data-animate="pin-pop"] {
+  transform: translate(-50%, -50%) scale(0.5);
+  transition-duration: 500ms;
+}
+
+/* Visible State */
+.js-scroll-anim [data-animate].is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  clip-path: inset(0 0 0 0);
+}
+
+.js-scroll-anim [data-animate="pin-pop"].is-visible {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.js-scroll-anim [data-animate="image-reveal"].is-visible img {
+  transform: scale(1);
+}
+
+/* 7. Architectural SVG Blueprint Line-Draw */
+.js-scroll-anim [data-blueprint-svg] .bp-stroke {
+  transition: stroke-dashoffset 1100ms var(--anim-ease-arch);
+}
+
+.js-scroll-anim [data-blueprint-svg] text {
+  opacity: 0;
+  transition: opacity 600ms var(--anim-ease-arch) 550ms;
+}
+
+.js-scroll-anim [data-blueprint-svg].is-drawn text {
+  opacity: 1;
+}
+
+/* Micro-parallax target */
+[data-parallax] {
+  will-change: transform;
+}
+
+/* Respect user motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .scroll-progress-bar {
+    display: none;
+  }
+
+  .js-scroll-anim [data-animate],
+  .js-scroll-anim [data-animate="pin-pop"],
+  .js-scroll-anim [data-animate="image-reveal"] img,
+  .js-scroll-anim [data-blueprint-svg] .bp-stroke,
+  .js-scroll-anim [data-blueprint-svg] text {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    transition: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+
+  .js-scroll-anim [data-animate="pin-pop"] {
+    transform: translate(-50%, -50%) !important;
+  }
+}

@@ -7,6 +7,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
   <link rel="stylesheet" href="css/detail.css">
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary selection:text-light-on-primary">
@@ -64,7 +65,7 @@
       <div class="max-w-[1360px] mx-auto px-4 sm:px-6 md:px-12 pt-5 md:pt-8 pb-16 md:pb-20">
 
         <!-- Contextual Breadcrumb -->
-        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 md:pb-6">
+        <div data-animate="fade" class="flex flex-wrap items-center justify-between gap-2 pb-4 md:pb-6">
           <a id="back-to-catalog" href="index.html#catalog" class="inline-flex items-center gap-2 font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
             <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
             <span data-design-text-token="label-md">Back to Curated Catalog</span>
@@ -75,7 +76,7 @@
         </div>
 
         <!-- Top Media Stage (Mobile: clean canvas + docked controls below | Desktop: full-bleed floating overlays) -->
-        <section aria-label="Interactive 3D architectural stage" class="relative w-full rounded-lg border border-light-outline-variant bg-light-surface-container overflow-hidden mb-10 md:mb-14 flex flex-col">
+        <section data-animate="scale-up" data-animate-delay="60" aria-label="Interactive 3D architectural stage" class="relative w-full rounded-lg border border-light-outline-variant bg-light-surface-container overflow-hidden mb-10 md:mb-14 flex flex-col">
 
           <!-- Stage Viewport -->
           <div id="stage-viewport" class="relative w-full h-[340px] sm:h-[440px] md:h-[580px] lg:h-[680px] overflow-hidden">
@@ -192,36 +193,36 @@
 
             <!-- Title & Architectural Narrative -->
             <section class="flex flex-col gap-5 pb-10 border-b border-light-outline-variant">
-              <span id="project-category" data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-primary">
+              <span id="project-category" data-animate="fade-up" data-animate-delay="0" data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-primary">
                 Interior Commission · Completed 2026
               </span>
-              <h1 id="project-title" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface text-balance">
+              <h1 id="project-title" data-animate="fade-up" data-animate-delay="90" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface text-balance">
                 Kebayoran Residence — Warm Oak Kitchen
               </h1>
-              <p id="project-narrative" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
+              <p id="project-narrative" data-animate="fade-up" data-animate-delay="170" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
                 Designed around quiet morning rituals, this Kebayoran Baru kitchen pairs hand-fluted Indonesian white oak cabinetry with a monolithic honed Roman travertine island. Concealed pocket doors tuck away working appliances, allowing warm daylight from the adjacent courtyard to wash uninterrupted across limewash plaster walls.
               </p>
             </section>
 
             <!-- Clean Specification Table -->
             <section class="flex flex-col gap-6">
-              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">
+              <h2 data-animate="fade-up" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">
                 Architectural Specifications
               </h2>
               <div class="border-t border-b border-light-outline-variant divide-y divide-light-outline-variant">
-                <div class="py-4 grid grid-cols-1 sm:grid-cols-12 gap-2 items-baseline">
+                <div data-animate="slide-left" data-animate-delay="60" class="py-4 grid grid-cols-1 sm:grid-cols-12 gap-2 items-baseline">
                   <span data-design-text-token="label-md" class="sm:col-span-4 font-label text-label-md uppercase text-light-on-surface-variant">Area Size</span>
                   <span id="spec-area" data-design-text-token="body-lg" class="sm:col-span-8 font-body text-body-lg text-light-on-surface tabular-nums">42 m² (Kitchen &amp; Dry Pantry)</span>
                 </div>
-                <div class="py-4 grid grid-cols-1 sm:grid-cols-12 gap-2 items-baseline">
+                <div data-animate="slide-left" data-animate-delay="140" class="py-4 grid grid-cols-1 sm:grid-cols-12 gap-2 items-baseline">
                   <span data-design-text-token="label-md" class="sm:col-span-4 font-label text-label-md uppercase text-light-on-surface-variant">Materials</span>
                   <span id="spec-materials" data-design-text-token="body-lg" class="sm:col-span-8 font-body text-body-lg text-light-on-surface">Fluted Solid White Oak, Honed Roman Travertine, Brushed Bronze</span>
                 </div>
-                <div class="py-4 grid grid-cols-1 sm:grid-cols-12 gap-2 items-baseline">
+                <div data-animate="slide-left" data-animate-delay="220" class="py-4 grid grid-cols-1 sm:grid-cols-12 gap-2 items-baseline">
                   <span data-design-text-token="label-md" class="sm:col-span-4 font-label text-label-md uppercase text-light-on-surface-variant">Completion Time</span>
                   <span id="spec-timeline" data-design-text-token="body-lg" class="sm:col-span-8 font-body text-body-lg text-light-on-surface tabular-nums">8 Weeks (Fabrication &amp; On-site Joinery)</span>
                 </div>
-                <div class="py-4 grid grid-cols-1 sm:grid-cols-12 gap-2 items-baseline">
+                <div data-animate="slide-left" data-animate-delay="300" class="py-4 grid grid-cols-1 sm:grid-cols-12 gap-2 items-baseline">
                   <span data-design-text-token="label-md" class="sm:col-span-4 font-label text-label-md uppercase text-light-on-surface-variant">Lighting &amp; Hardware</span>
                   <span id="spec-lighting" data-design-text-token="body-lg" class="sm:col-span-8 font-body text-body-lg text-light-on-surface">2700K Recessed Cove LEDs, Blum Legrabox Matte Charcoal</span>
                 </div>
@@ -230,7 +231,7 @@
 
             <!-- Interactive 2D Floor Plan Blueprint with Clickable Room Hotspots -->
             <section class="flex flex-col gap-6">
-              <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+              <div data-animate="fade-up" class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
                 <div class="flex flex-col gap-1">
                   <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-on-surface-variant">Spatial Layout</span>
                   <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">
@@ -240,10 +241,10 @@
                 <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant">SCALE 1:50 · NORTH ↑</span>
               </div>
 
-              <div class="relative rounded-sm border border-light-outline-variant bg-light-surface-bright p-4 sm:p-6 md:p-8">
+              <div data-animate="scale-up" data-animate-delay="100" class="relative rounded-sm border border-light-outline-variant bg-light-surface-bright p-4 sm:p-6 md:p-8">
                 <div class="relative w-full aspect-[16/10] border border-light-outline-variant bg-light-surface">
                   <!-- Crisp Architectural SVG Blueprint -->
-                  <svg viewBox="0 0 800 500" class="w-full h-full" aria-label="2D architectural floor plan of Kebayoran Residence kitchen">
+                  <svg data-blueprint-svg viewBox="0 0 800 500" class="w-full h-full" aria-label="2D architectural floor plan of Kebayoran Residence kitchen">
                     <!-- Grid lines -->
                     <line x1="0" y1="125" x2="800" y2="125" stroke="#EAE5DC" stroke-width="1"></line>
                     <line x1="0" y1="250" x2="800" y2="250" stroke="#EAE5DC" stroke-width="1"></line>
@@ -276,13 +277,13 @@
                   </svg>
 
                   <!-- Clickable Blueprint Hotspots -->
-                  <button type="button" data-bp-btn="0" class="bp-pin absolute -translate-x-1/2 -translate-y-1/2 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-light-primary text-light-on-primary font-mono text-[12px] sm:text-mono-md flex items-center justify-center border border-light-surface transition-transform hover:scale-110" aria-label="Zone A: Travertine Island">A</button>
+                  <button type="button" data-bp-btn="0" data-animate="pin-pop" data-animate-delay="420" class="bp-pin absolute -translate-x-1/2 -translate-y-1/2 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-light-primary text-light-on-primary font-mono text-[12px] sm:text-mono-md flex items-center justify-center border border-light-surface transition-transform hover:scale-110" aria-label="Zone A: Travertine Island">A</button>
 
-                  <button type="button" data-bp-btn="1" class="bp-pin absolute -translate-x-1/2 -translate-y-1/2 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-light-surface text-light-on-surface font-mono text-[12px] sm:text-mono-md flex items-center justify-center border border-light-on-surface transition-transform hover:scale-110" aria-label="Zone B: Oak Tall Cabinetry">B</button>
+                  <button type="button" data-bp-btn="1" data-animate="pin-pop" data-animate-delay="520" class="bp-pin absolute -translate-x-1/2 -translate-y-1/2 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-light-surface text-light-on-surface font-mono text-[12px] sm:text-mono-md flex items-center justify-center border border-light-on-surface transition-transform hover:scale-110" aria-label="Zone B: Oak Tall Cabinetry">B</button>
 
-                  <button type="button" data-bp-btn="2" class="bp-pin absolute -translate-x-1/2 -translate-y-1/2 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-light-surface text-light-on-surface font-mono text-[12px] sm:text-mono-md flex items-center justify-center border border-light-on-surface transition-transform hover:scale-110" aria-label="Zone C: Dry Pantry">C</button>
+                  <button type="button" data-bp-btn="2" data-animate="pin-pop" data-animate-delay="620" class="bp-pin absolute -translate-x-1/2 -translate-y-1/2 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-light-surface text-light-on-surface font-mono text-[12px] sm:text-mono-md flex items-center justify-center border border-light-on-surface transition-transform hover:scale-110" aria-label="Zone C: Dry Pantry">C</button>
 
-                  <button type="button" data-bp-btn="3" class="bp-pin absolute -translate-x-1/2 -translate-y-1/2 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-light-surface text-light-on-surface font-mono text-[12px] sm:text-mono-md flex items-center justify-center border border-light-on-surface transition-transform hover:scale-110" aria-label="Zone D: Courtyard Threshold">D</button>
+                  <button type="button" data-bp-btn="3" data-animate="pin-pop" data-animate-delay="720" class="bp-pin absolute -translate-x-1/2 -translate-y-1/2 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-light-surface text-light-on-surface font-mono text-[12px] sm:text-mono-md flex items-center justify-center border border-light-on-surface transition-transform hover:scale-110" aria-label="Zone D: Courtyard Threshold">D</button>
                 </div>
 
                 <!-- Selected Zone Detail Bar -->
@@ -292,7 +293,7 @@
                     <h3 id="bp-zone-title" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface text-balance">Monolithic Travertine Island (3.2m × 1.1m)</h3>
                     <p id="bp-zone-desc" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Seats four comfortably with an integrated bronze prep sink and concealed induction zone.</p>
                   </div>
-                  <span id="bp-zone-dim" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant whitespace-nowrap">14.2 m² Zone</span>
+                  <span id="bp-zone-dim" data-count-to="14.2" data-count-suffix=" m² Zone" data-count-decimals="1" data-count-duration="950" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant whitespace-nowrap">14.2 m² Zone</span>
                 </div>
               </div>
             </section>
@@ -301,10 +302,10 @@
 
           <!-- Right Column (35% width -> 4 cols, Sticky Summary Card, no drop shadow) -->
           <aside class="lg:col-span-4 lg:sticky lg:top-28">
-            <div class="rounded-sm border border-light-outline-variant bg-light-surface-bright p-5 sm:p-8 flex flex-col gap-6 sm:gap-7">
+            <div data-animate="scale-up" data-animate-delay="140" class="rounded-sm border border-light-outline-variant bg-light-surface-bright p-5 sm:p-8 flex flex-col gap-6 sm:gap-7">
               <div class="flex flex-col gap-2 pb-6 border-b border-light-outline-variant">
                 <span id="price-label" data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-on-surface-variant">Estimated Package Price</span>
-                <div id="project-price" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface tabular-nums">
+                <div id="project-price" data-count-to="265.0" data-count-prefix="IDR " data-count-suffix="M" data-count-decimals="1" data-count-duration="1250" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface tabular-nums">
                   IDR 265.0M
                 </div>
                 <p id="project-price-note" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
@@ -329,7 +330,7 @@
 
                 <div class="rounded-sm bg-light-surface-container p-4 flex items-center justify-between gap-4">
                   <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Est. Monthly</span>
-                  <span id="mini-kpr-value" data-design-text-token="title-lg" class="font-title text-title-lg text-light-primary tabular-nums whitespace-nowrap">IDR 3.1M / mo</span>
+                  <span id="mini-kpr-value" data-count-to="3.1" data-count-prefix="IDR " data-count-suffix="M / mo" data-count-decimals="1" data-count-duration="1100" data-design-text-token="title-lg" class="font-title text-title-lg text-light-primary tabular-nums whitespace-nowrap">IDR 3.1M / mo</span>
                 </div>
               </div>
 
@@ -354,7 +355,7 @@
     <footer class="bg-light-surface border-t border-light-outline-variant">
       <div class="max-w-[1360px] mx-auto px-4 sm:px-6 md:px-12 py-12 md:py-20 flex flex-col gap-10 md:gap-12">
         <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-light-outline-variant items-start">
-          <div class="md:col-span-6 flex flex-col gap-4">
+          <div data-animate="fade-up" class="md:col-span-6 flex flex-col gap-4">
             <span data-design-text-token="headline-lg" class="font-display text-headline-lg-mobile md:text-headline-lg tracking-wide text-light-on-surface uppercase">
               Atelier Ruang
             </span>
@@ -363,7 +364,7 @@
             </p>
           </div>
 
-          <div class="md:col-span-3 flex flex-col gap-2">
+          <div data-animate="fade-up" data-animate-delay="100" class="md:col-span-3 flex flex-col gap-2">
             <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant mb-1">Studio &amp; Gallery</span>
             <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">
               Jl. Kemang Raya No. 42<br>
@@ -372,7 +373,7 @@
             </p>
           </div>
 
-          <div class="md:col-span-3 flex flex-col gap-2">
+          <div data-animate="fade-up" data-animate-delay="200" class="md:col-span-3 flex flex-col gap-2">
             <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant mb-1">Direct Inquiries</span>
             <a href="tel:+628119420880" class="font-body text-body-md text-light-on-surface hover:text-light-primary transition-colors duration-state-change ease-state-change tabular-nums">
               WhatsApp: +62 811 9420 880
@@ -427,6 +428,7 @@
 
   <script src="js/vendor/three.min.js" defer></script>
   <script src="js/viewer3d.js" defer></script>
+  <script src="js/scroll-animations.js" defer></script>
   <script src="js/detail.js" defer></script>
 
 

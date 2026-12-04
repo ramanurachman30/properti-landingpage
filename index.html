@@ -7,6 +7,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
   <link rel="stylesheet" href="css/index.css">
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary selection:text-light-on-primary">
@@ -70,30 +71,30 @@
             <!-- Left Editorial Column (5 cols) -->
             <div class="lg:col-span-5 flex flex-col items-start gap-7 md:gap-8">
               <div class="flex flex-col gap-5 md:gap-6">
-                <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-on-surface-variant">
+                <span data-animate="fade-up" data-animate-delay="0" data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-on-surface-variant">
                   South Jakarta · Interior &amp; Boutique Property
                 </span>
                 <!-- COMPONENT: typography-display -->
-                <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-[40px] leading-[44px] sm:text-display-lg-mobile lg:text-display-lg text-light-on-surface text-balance">Spaces crafted for quiet living.</h1>
-                <p data-design-text-token="body-lg" class="font-body text-body-md sm:text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
+                <h1 data-animate="fade-up" data-animate-delay="90" data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-[40px] leading-[44px] sm:text-display-lg-mobile lg:text-display-lg text-light-on-surface text-balance">Spaces crafted for quiet living.</h1>
+                <p data-animate="fade-up" data-animate-delay="180" data-design-text-token="body-lg" class="font-body text-body-md sm:text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
                   We shape serene residences and bespoke interiors around natural daylight, honed travertine, and honest Indonesian timber.
                 </p>
               </div>
 
-              <div class="w-full sm:w-auto flex flex-wrap items-center gap-4">
+              <div data-animate="fade-up" data-animate-delay="260" class="w-full sm:w-auto flex flex-wrap items-center gap-4">
                 <!-- COMPONENT: button-primary -->
                 <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" data-scroll-to="catalog" class="w-full sm:w-auto inline-flex items-center justify-center rounded-full bg-light-primary text-light-on-primary px-8 py-3.5 transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
                   <span data-design-text-token="label-lg" class="font-label text-label-lg">Explore Curated Works</span>
                 </button>
               </div>
 
-              <div class="w-full pt-7 md:pt-8 border-t border-light-outline-variant grid grid-cols-2 gap-6">
+              <div data-animate="fade-up" data-animate-delay="330" class="w-full pt-7 md:pt-8 border-t border-light-outline-variant grid grid-cols-2 gap-6">
                 <div class="flex flex-col gap-1">
-                  <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface tabular-nums">42+</span>
+                  <span data-count-to="42" data-count-suffix="+" data-count-duration="1200" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface tabular-nums">42+</span>
                   <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Completed residences</span>
                 </div>
                 <div class="flex flex-col gap-1">
-                  <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface tabular-nums">12 Weeks</span>
+                  <span data-count-to="12" data-count-suffix=" Weeks" data-count-duration="1100" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface tabular-nums">12 Weeks</span>
                   <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Average build timeline</span>
                 </div>
               </div>
@@ -101,8 +102,8 @@
 
             <!-- Right Architectural Media Column (7 cols) -->
             <div class="lg:col-span-7">
-              <div class="relative overflow-hidden rounded-sm bg-light-surface-container aspect-[4/5] lg:aspect-[5/6]">
-                <img src="images/hero-living.jpg" alt="Warm Japandi living room with natural afternoon sunlight shadows on plaster walls and travertine coffee table" class="w-full h-full object-cover">
+              <div data-animate="image-reveal" data-animate-delay="140" class="relative overflow-hidden rounded-sm bg-light-surface-container aspect-[4/5] lg:aspect-[5/6]">
+                <img src="images/hero-living.jpg" data-parallax="16" alt="Warm Japandi living room with natural afternoon sunlight shadows on plaster walls and travertine coffee table" class="w-full h-full object-cover">
                 <!-- Floating bottom-left interactive badge (solid alabaster, no glassmorphism) -->
                 <button type="button" data-tour-title="Kebayoran Residence — Warm Oak Kitchen" data-tour-desc="Interactive 360° spatial walkthrough with natural daylight simulation." data-tour-url="detail.html" class="absolute bottom-4 left-4 sm:bottom-6 sm:left-6 inline-flex items-center gap-2 rounded-full bg-light-surface text-light-on-surface border border-light-outline-variant px-4 py-2 sm:px-5 sm:py-2.5 transition-colors duration-state-change ease-state-change hover:border-light-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
                   <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">view_in_ar</span>
@@ -119,20 +120,20 @@
       <section id="catalog" class="border-b border-light-outline-variant">
         <div class="max-w-[1360px] mx-auto px-4 sm:px-6 md:px-12 py-12 md:py-24">
           <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 md:gap-8 mb-10 md:mb-12">
-            <div class="flex flex-col gap-3 max-w-xl">
+            <div data-animate="fade-up" class="flex flex-col gap-3 max-w-xl">
               <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-on-surface-variant">Curated Catalog</span>
               <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface text-balance">
                 Tactile spaces &amp; ready-to-inhabit homes.
               </h2>
             </div>
-            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant max-w-sm text-pretty">
+            <p data-animate="fade-up" data-animate-delay="120" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant max-w-sm text-pretty">
               Every commission and boutique residence includes an interactive spatial twin prior to your private site visit.
             </p>
           </div>
 
           <!-- COMPONENT: tabs-horizontal -->
           <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="w-full">
-            <div role="tablist" aria-label="Catalog categories" class="flex items-center gap-6 sm:gap-8 border-b border-light-outline-variant overflow-x-auto">
+            <div data-animate="fade" data-animate-delay="140" role="tablist" aria-label="Catalog categories" class="flex items-center gap-6 sm:gap-8 border-b border-light-outline-variant overflow-x-auto">
               <button role="tab" id="tab-interior" aria-selected="true" aria-controls="panel-interior" tabindex="0" class="catalog-tab pb-4 border-b-2 border-light-primary text-light-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary whitespace-nowrap">
                 <span data-design-text-token="label-lg" class="font-label text-label-lg">Interior Projects</span>
               </button>
@@ -147,8 +148,8 @@
 
                 <!-- Card 1 (Tall Portrait) -->
                 <!-- COMPONENT: card-action -->
-                <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="flex flex-col bg-light-surface border-b border-light-outline-variant pb-6">
-                  <a href="detail.html?project=rumah-teduh" class="block overflow-hidden rounded-sm bg-light-surface-container mb-5 aspect-[3/4]">
+                <article data-animate="scale-up" data-animate-delay="0" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="flex flex-col bg-light-surface border-b border-light-outline-variant pb-6">
+                  <a href="detail.html?project=rumah-teduh" data-animate="image-reveal" data-animate-delay="40" class="block overflow-hidden rounded-sm bg-light-surface-container mb-5 aspect-[3/4]">
                     <img src="images/interior-rumah-teduh.jpg" alt="Rumah Teduh Pavilion dining room with teak ceiling slats and linen drapes" class="w-full h-full object-cover transition-transform duration-surface-enter ease-surface-enter hover:scale-[1.02]">
                   </a>
                   <header class="flex flex-col gap-1.5 mb-5">
@@ -158,7 +159,7 @@
                     </h3>
                   </header>
                   <footer class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-light-outline-variant">
-                    <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface tabular-nums">From IDR 480M</span>
+                    <span data-count-to="480" data-count-prefix="From IDR " data-count-suffix="M" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface tabular-nums">From IDR 480M</span>
                     <button type="button" data-tour-title="Rumah Teduh Pavilion — Kemang" data-tour-desc="185 m² full-home teak and limewash interior renovation." data-tour-url="detail.html?project=rumah-teduh" class="inline-flex items-center gap-2 rounded-full border border-light-outline-variant bg-transparent text-light-on-surface px-4 py-1.5 transition-colors duration-state-change ease-state-change hover:border-light-on-surface">
                       <span class="material-symbols-outlined text-[16px]" aria-hidden="true">view_in_ar</span>
                       <span data-design-text-token="label-md" class="font-label text-label-md">3D Tour Available</span>
@@ -167,8 +168,8 @@
                 </article>
 
                 <!-- Card 2 (Staggered Masonry Offset) -->
-                <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="flex flex-col bg-light-surface border-b border-light-outline-variant pb-6 md:mt-14">
-                  <a href="detail.html?project=travertine-loft" class="block overflow-hidden rounded-sm bg-light-surface-container mb-5 aspect-[4/5]">
+                <article data-animate="scale-up" data-animate-delay="130" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="flex flex-col bg-light-surface border-b border-light-outline-variant pb-6 md:mt-14">
+                  <a href="detail.html?project=travertine-loft" data-animate="image-reveal" data-animate-delay="170" class="block overflow-hidden rounded-sm bg-light-surface-container mb-5 aspect-[4/5]">
                     <img src="images/interior-travertine-loft.jpg" alt="The Travertine Loft kitchen with monolithic stone island and fluted oak cabinetry" class="w-full h-full object-cover transition-transform duration-surface-enter ease-surface-enter hover:scale-[1.02]">
                   </a>
                   <header class="flex flex-col gap-1.5 mb-5">
@@ -178,7 +179,7 @@
                     </h3>
                   </header>
                   <footer class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-light-outline-variant">
-                    <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface tabular-nums">From IDR 320M</span>
+                    <span data-count-to="320" data-count-prefix="From IDR " data-count-suffix="M" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface tabular-nums">From IDR 320M</span>
                     <button type="button" data-tour-title="The Travertine Loft — Senopati" data-tour-desc="110 m² urban apartment with monolithic honed travertine kitchen." data-tour-url="detail.html?project=travertine-loft" class="inline-flex items-center gap-2 rounded-full border border-light-outline-variant bg-transparent text-light-on-surface px-4 py-1.5 transition-colors duration-state-change ease-state-change hover:border-light-on-surface">
                       <span class="material-symbols-outlined text-[16px]" aria-hidden="true">view_in_ar</span>
                       <span data-design-text-token="label-md" class="font-label text-label-md">3D Tour Available</span>
@@ -187,8 +188,8 @@
                 </article>
 
                 <!-- Card 3 (Square Editorial Crop) -->
-                <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="flex flex-col bg-light-surface border-b border-light-outline-variant pb-6 md:mt-6">
-                  <a href="detail.html?project=kayu-manis" class="block overflow-hidden rounded-sm bg-light-surface-container mb-5 aspect-square">
+                <article data-animate="scale-up" data-animate-delay="260" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="flex flex-col bg-light-surface border-b border-light-outline-variant pb-6 md:mt-6">
+                  <a href="detail.html?project=kayu-manis" data-animate="image-reveal" data-animate-delay="300" class="block overflow-hidden rounded-sm bg-light-surface-container mb-5 aspect-square">
                     <img src="images/interior-kayu-manis.jpg" alt="Kayu Manis Suite bedroom with low oak platform bed and filtered garden light" class="w-full h-full object-cover transition-transform duration-surface-enter ease-surface-enter hover:scale-[1.02]">
                   </a>
                   <header class="flex flex-col gap-1.5 mb-5">
@@ -198,7 +199,7 @@
                     </h3>
                   </header>
                   <footer class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-light-outline-variant">
-                    <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface tabular-nums">From IDR 215M</span>
+                    <span data-count-to="215" data-count-prefix="From IDR " data-count-suffix="M" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface tabular-nums">From IDR 215M</span>
                     <button type="button" data-tour-title="Kayu Manis Suite — Cilandak" data-tour-desc="72 m² private primary suite with custom solid oak joinery." data-tour-url="detail.html?project=kayu-manis" class="inline-flex items-center gap-2 rounded-full border border-light-outline-variant bg-transparent text-light-on-surface px-4 py-1.5 transition-colors duration-state-change ease-state-change hover:border-light-on-surface">
                       <span class="material-symbols-outlined text-[16px]" aria-hidden="true">view_in_ar</span>
                       <span data-design-text-token="label-md" class="font-label text-label-md">3D Tour Available</span>
@@ -214,8 +215,8 @@
               <div class="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10 items-start">
 
                 <!-- Property 1 -->
-                <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="flex flex-col bg-light-surface border-b border-light-outline-variant pb-6">
-                  <a href="detail.html?project=surya-townhouse" class="block overflow-hidden rounded-sm bg-light-surface-container mb-5 aspect-[3/4]">
+                <article data-animate="scale-up" data-animate-delay="0" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="flex flex-col bg-light-surface border-b border-light-outline-variant pb-6">
+                  <a href="detail.html?project=surya-townhouse" data-animate="image-reveal" data-animate-delay="40" class="block overflow-hidden rounded-sm bg-light-surface-container mb-5 aspect-[3/4]">
                     <img src="images/property-surya-townhouse.jpg" alt="Dharmawangsa Townhouse with travertine cladding and teak louvers" class="w-full h-full object-cover transition-transform duration-surface-enter ease-surface-enter hover:scale-[1.02]">
                   </a>
                   <header class="flex flex-col gap-1.5 mb-5">
@@ -225,7 +226,7 @@
                     </h3>
                   </header>
                   <footer class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-light-outline-variant">
-                    <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface tabular-nums">From IDR 6.8B</span>
+                    <span data-count-to="6.8" data-count-prefix="From IDR " data-count-suffix="B" data-count-decimals="1" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface tabular-nums">From IDR 6.8B</span>
                     <button type="button" data-tour-title="Surya Townhouse IV — Dharmawangsa" data-tour-desc="320 m² turnkey boutique residence with private courtyard." data-tour-url="detail.html?project=surya-townhouse" class="inline-flex items-center gap-2 rounded-full border border-light-outline-variant bg-transparent text-light-on-surface px-4 py-1.5 transition-colors duration-state-change ease-state-change hover:border-light-on-surface">
                       <span class="material-symbols-outlined text-[16px]" aria-hidden="true">view_in_ar</span>
                       <span data-design-text-token="label-md" class="font-label text-label-md">3D Tour Available</span>
@@ -234,8 +235,8 @@
                 </article>
 
                 <!-- Property 2 -->
-                <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="flex flex-col bg-light-surface border-b border-light-outline-variant pb-6 md:mt-14">
-                  <a href="detail.html?project=taman-hening" class="block overflow-hidden rounded-sm bg-light-surface-container mb-5 aspect-[4/5]">
+                <article data-animate="scale-up" data-animate-delay="130" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="flex flex-col bg-light-surface border-b border-light-outline-variant pb-6 md:mt-14">
+                  <a href="detail.html?project=taman-hening" data-animate="image-reveal" data-animate-delay="170" class="block overflow-hidden rounded-sm bg-light-surface-container mb-5 aspect-[4/5]">
                     <img src="images/property-taman-hening.jpg" alt="Pondok Indah Courtyard Villa with travertine terrace and reflection pond" class="w-full h-full object-cover transition-transform duration-surface-enter ease-surface-enter hover:scale-[1.02]">
                   </a>
                   <header class="flex flex-col gap-1.5 mb-5">
@@ -245,7 +246,7 @@
                     </h3>
                   </header>
                   <footer class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-light-outline-variant">
-                    <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface tabular-nums">From IDR 8.4B</span>
+                    <span data-count-to="8.4" data-count-prefix="From IDR " data-count-suffix="B" data-count-decimals="1" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface tabular-nums">From IDR 8.4B</span>
                     <button type="button" data-tour-title="Taman Hening Villa — Pondok Indah" data-tour-desc="410 m² architectural courtyard home with reflection pool." data-tour-url="detail.html?project=taman-hening" class="inline-flex items-center gap-2 rounded-full border border-light-outline-variant bg-transparent text-light-on-surface px-4 py-1.5 transition-colors duration-state-change ease-state-change hover:border-light-on-surface">
                       <span class="material-symbols-outlined text-[16px]" aria-hidden="true">view_in_ar</span>
                       <span data-design-text-token="label-md" class="font-label text-label-md">3D Tour Available</span>
@@ -254,8 +255,8 @@
                 </article>
 
                 <!-- Property 3 -->
-                <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="flex flex-col bg-light-surface border-b border-light-outline-variant pb-6 md:mt-6">
-                  <a href="detail.html?project=karya-sky" class="block overflow-hidden rounded-sm bg-light-surface-container mb-5 aspect-square">
+                <article data-animate="scale-up" data-animate-delay="260" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="flex flex-col bg-light-surface border-b border-light-outline-variant pb-6 md:mt-6">
+                  <a href="detail.html?project=karya-sky" data-animate="image-reveal" data-animate-delay="300" class="block overflow-hidden rounded-sm bg-light-surface-container mb-5 aspect-square">
                     <img src="images/property-karya-sky.jpg" alt="Antasari Sky Penthouse with double-height timber-framed windows" class="w-full h-full object-cover transition-transform duration-surface-enter ease-surface-enter hover:scale-[1.02]">
                   </a>
                   <header class="flex flex-col gap-1.5 mb-5">
@@ -265,7 +266,7 @@
                     </h3>
                   </header>
                   <footer class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-light-outline-variant">
-                    <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface tabular-nums">From IDR 4.5B</span>
+                    <span data-count-to="4.5" data-count-prefix="From IDR " data-count-suffix="B" data-count-decimals="1" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface tabular-nums">From IDR 4.5B</span>
                     <button type="button" data-tour-title="Karya Sky Residence — Antasari" data-tour-desc="215 m² double-height penthouse with curated furnishings." data-tour-url="detail.html?project=karya-sky" class="inline-flex items-center gap-2 rounded-full border border-light-outline-variant bg-transparent text-light-on-surface px-4 py-1.5 transition-colors duration-state-change ease-state-change hover:border-light-on-surface">
                       <span class="material-symbols-outlined text-[16px]" aria-hidden="true">view_in_ar</span>
                       <span data-design-text-token="label-md" class="font-label text-label-md">3D Tour Available</span>
@@ -287,7 +288,7 @@
 
             <!-- Left Column: Controls (6 cols) -->
             <div class="lg:col-span-6 flex flex-col gap-10">
-              <div class="flex flex-col gap-3">
+              <div data-animate="fade-up" class="flex flex-col gap-3">
                 <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-on-surface-variant">Transparent Planning</span>
                 <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface text-balance">
                   Cost &amp; KPR Estimator
@@ -297,12 +298,12 @@
                 </p>
               </div>
 
-              <div class="flex flex-col gap-8 pt-6 border-t border-light-outline-variant">
+              <div data-animate="fade-up" data-animate-delay="140" class="flex flex-col gap-8 pt-6 border-t border-light-outline-variant">
                 <!-- COMPONENT: slider-continuous -->
                 <label data-component-id="slider-continuous" data-component-type="slider" data-component-variant="continuous" class="flex flex-col gap-4 w-full">
                   <div class="flex items-center justify-between gap-4">
                     <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-on-surface-variant">Room Size (m²)</span>
-                    <span id="area-value" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">85 m²</span>
+                    <span id="area-value" data-count-to="85" data-count-suffix=" m²" data-count-duration="950" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">85 m²</span>
                   </div>
                   <input id="area-slider" type="range" min="20" max="300" value="85" step="5" class="editorial-range w-full">
                   <div class="flex justify-between font-mono text-mono-md text-light-on-surface-variant tabular-nums">
@@ -334,10 +335,10 @@
             </div>
 
             <!-- Right Column: Breakdown & WhatsApp Lead Capture (6 cols) -->
-            <div class="lg:col-span-6 bg-light-surface border border-light-outline-variant rounded-sm p-5 sm:p-8 md:p-10 flex flex-col gap-7 sm:gap-8">
+            <div data-animate="scale-up" data-animate-delay="180" class="lg:col-span-6 bg-light-surface border border-light-outline-variant rounded-sm p-5 sm:p-8 md:p-10 flex flex-col gap-7 sm:gap-8">
               <div class="flex flex-col gap-2 pb-6 border-b border-light-outline-variant">
                 <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-on-surface-variant">Estimated Investment</span>
-                <div id="total-estimate" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface tabular-nums">
+                <div id="total-estimate" data-count-to="467.5" data-count-prefix="IDR " data-count-suffix="M" data-count-decimals="1" data-count-duration="1250" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface tabular-nums">
                   IDR 467.5M
                 </div>
                 <span id="tier-description" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
@@ -346,17 +347,17 @@
               </div>
 
               <div class="flex flex-col gap-4">
-                <div class="flex items-center justify-between gap-4">
+                <div data-animate="slide-left" data-animate-delay="100" class="flex items-center justify-between gap-4">
                   <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Design &amp; Technical Drawings</span>
-                  <span id="design-fee" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface tabular-nums">IDR 42.5M</span>
+                  <span id="design-fee" data-count-to="42.5" data-count-prefix="IDR " data-count-suffix="M" data-count-decimals="1" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface tabular-nums">IDR 42.5M</span>
                 </div>
-                <div class="flex items-center justify-between gap-4">
+                <div data-animate="slide-left" data-animate-delay="180" class="flex items-center justify-between gap-4">
                   <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Civil, Millwork &amp; Materials</span>
-                  <span id="build-fee" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface tabular-nums">IDR 425.0M</span>
+                  <span id="build-fee" data-count-to="425.0" data-count-prefix="IDR " data-count-suffix="M" data-count-decimals="1" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface tabular-nums">IDR 425.0M</span>
                 </div>
-                <div class="flex items-center justify-between gap-4 pt-4 border-t border-light-outline-variant">
+                <div data-animate="slide-left" data-animate-delay="260" class="flex items-center justify-between gap-4 pt-4 border-t border-light-outline-variant">
                   <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Est. KPR (10 yr, 7.5%)</span>
-                  <span id="kpr-monthly" data-design-text-token="title-md" class="font-title text-title-md text-light-primary tabular-nums whitespace-nowrap">IDR 5.5M / mo</span>
+                  <span id="kpr-monthly" data-count-to="5.5" data-count-prefix="IDR " data-count-suffix="M / mo" data-count-decimals="1" data-design-text-token="title-md" class="font-title text-title-md text-light-primary tabular-nums whitespace-nowrap">IDR 5.5M / mo</span>
                 </div>
               </div>
 
@@ -388,19 +389,19 @@
       <section id="transformation" class="border-b border-light-outline-variant">
         <div class="max-w-[1360px] mx-auto px-4 sm:px-6 md:px-12 py-12 md:py-24">
           <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8 md:mb-10">
-            <div class="flex flex-col gap-3 max-w-xl">
+            <div data-animate="fade-up" class="flex flex-col gap-3 max-w-xl">
               <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-on-surface-variant">The Craftsmanship</span>
               <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface text-balance">
                 From raw shell to quiet sanctuary.
               </h2>
             </div>
-            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant max-w-sm text-pretty">
+            <p data-animate="fade-up" data-animate-delay="120" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant max-w-sm text-pretty">
               Drag the divider to compare an unfinished concrete structure in Kemang with its completed oak and limewash interior.
             </p>
           </div>
 
           <!-- Interactive Split-Screen Image Comparison Slider -->
-          <div id="compare-container" class="relative w-full overflow-hidden rounded-sm border border-light-outline-variant bg-light-surface-container aspect-[4/3] sm:aspect-[16/9] select-none">
+          <div id="compare-container" data-animate="image-reveal" data-animate-delay="160" class="relative w-full overflow-hidden rounded-sm border border-light-outline-variant bg-light-surface-container aspect-[4/3] sm:aspect-[16/9] select-none">
             <!-- After Image (Base Layer) -->
             <img src="images/renovation-after.jpg" alt="Finished warm wooden Japandi interior with oak wall paneling and linen seating" class="absolute inset-0 w-full h-full object-cover pointer-events-none">
             <!-- Before Image (Clipped Layer) -->
@@ -435,7 +436,7 @@
     <footer class="bg-light-surface">
       <div class="max-w-[1360px] mx-auto px-4 sm:px-6 md:px-12 py-12 md:py-20 flex flex-col gap-10 md:gap-12">
         <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-light-outline-variant items-start">
-          <div class="md:col-span-6 flex flex-col gap-4">
+          <div data-animate="fade-up" class="md:col-span-6 flex flex-col gap-4">
             <span data-design-text-token="headline-lg" class="font-display text-headline-lg-mobile md:text-headline-lg tracking-wide text-light-on-surface uppercase">
               Atelier Ruang
             </span>
@@ -444,7 +445,7 @@
             </p>
           </div>
 
-          <div class="md:col-span-3 flex flex-col gap-2">
+          <div data-animate="fade-up" data-animate-delay="100" class="md:col-span-3 flex flex-col gap-2">
             <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant mb-1">Studio &amp; Gallery</span>
             <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">
               Jl. Kemang Raya No. 42<br>
@@ -453,7 +454,7 @@
             </p>
           </div>
 
-          <div class="md:col-span-3 flex flex-col gap-2">
+          <div data-animate="fade-up" data-animate-delay="200" class="md:col-span-3 flex flex-col gap-2">
             <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant mb-1">Direct Inquiries</span>
             <a href="tel:+628119420880" class="font-body text-body-md text-light-on-surface hover:text-light-primary transition-colors duration-state-change ease-state-change tabular-nums">
               WhatsApp: +62 811 9420 880
@@ -572,6 +573,7 @@
 
   <script src="js/vendor/three.min.js" defer></script>
   <script src="js/viewer3d.js" defer></script>
+  <script src="js/scroll-animations.js" defer></script>
   <script src="js/index.js" defer></script>
 
 
